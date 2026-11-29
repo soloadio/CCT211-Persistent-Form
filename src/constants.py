@@ -8,7 +8,9 @@ appheight = 852
 fonts = {}
 
 def load_fonts():
-    fonts["h1"] = font.Font(family="Cal Sans", size=36, weight="normal")
-    fonts["h2"] = font.Font(family="Cal Sans", size=24, weight="normal")
-    fonts["text"] = font.Font(family="Cal Sans", size=16, weight="normal")
-    fonts["smalltext"] = font.Font(family="Cal Sans", size=12, weight="normal")
+    # Negative size makes Tkinter use px sizing
+    fonts["h1"] = font.Font(family="Segoe UI", size=-36, weight="normal")
+    fonts["h2"] = font.Font(family="Segoe UI", size=-24, weight="normal")
+    fonts["text"] = font.Font(family="Segoe UI", size=-16, weight="normal")
+    fonts["smalltext"] = font.Font(family="Segoe UI", size=-12, weight="normal")
+
