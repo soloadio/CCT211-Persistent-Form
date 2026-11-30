@@ -1,21 +1,21 @@
 import tkinter as tk
-from constants import fonts, textcolour1, appwidth, appheight
+from constants import fonts, textcolour1, appwidth, appheight, bgcolor
 from PIL import Image, ImageTk
 
 
 class SimpleForm:
     def __init__(self, master, labeltext, width=345, height=61, x=0, y=0, icon=None, password=False):
         self.master = master
-        self.frame = tk.Frame(self.master)
-        self.formlabel = tk.Label(self.frame, text=labeltext, font=fonts["text"], fg="#000000")
+        self.frame = tk.Frame(self.master, bg=bgcolor)
+        self.formlabel = tk.Label(self.frame, text=labeltext, font=fonts["text"], fg="#000000", bg=bgcolor)
         self.formlabel.pack(anchor="w")
 
-        self.box = tk.Canvas(self.frame, width=345, height=61, highlightthickness=0)
+        self.box = tk.Canvas(self.frame, width=345, height=61, highlightthickness=0, bg=bgcolor)
         self.box.pack()
-        self.round_rectangle = RoundRectangle(self.box, 1, 1, 344, 60, radius=16, outline="#000000", width=1)
+        self.round_rectangle = RoundRectangle(self.box, 1, 1, 344, 60, radius=16, outline="#000000", width=1, fill=bgcolor)
 
         input = tk.StringVar()
-        self.entry = tk.Entry(self.box, textvariable=input, font=fonts["text"], highlightthickness=0, bd=0, relief="flat", bg=self.box["bg"])
+        self.entry = tk.Entry(self.box, textvariable=input, font=fonts["text"], highlightthickness=0, bd=0, relief="flat", bg=bgcolor, fg="#000000", insertbackground="#000000")
 
         self.placeholder = "Enter " + labeltext
         self.password = password
@@ -93,7 +93,7 @@ class RoundRectangle:
 
 class RoundButton:
     def __init__(self, master, text, width=345, height=61, x=0, y=0, bg="#000000", fg="#FFFFFF", hovercolor="#333333", radius=16):
-        self.canvas = tk.Canvas(master, width=width, height=height, highlightthickness=0)
+        self.canvas = tk.Canvas(master, width=width, height=height, highlightthickness=0, bg=bgcolor)
         self.rect = RoundRectangle(self.canvas, 0, 0, width, height, radius=radius, fill=bg, outline="")
         self.canvas.create_text(width // 2, height // 2, text=text, font=fonts["text"], fill=fg)
         self.canvas.place(x=x, y=y)

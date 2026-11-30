@@ -2,6 +2,7 @@ from tkinter import font
 
 textcolour1 = "#000000"
 textcolour2 = "#D5D5D5"
+bgcolor = "#FFFFFF"
 appwidth = 393
 appheight = 852
 
