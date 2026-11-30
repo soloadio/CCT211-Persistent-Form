@@ -24,8 +24,7 @@ class RegisterPage:
         self.subtitle.place(x=24, y=175)
 
         self.fullname = SimpleForm(self.frame, "Full Name", x=24, y=341)
-        self.username = SimpleForm(self.frame, "Username", x=24, y=448)
-        self.password = SimpleForm(self.frame, "Password", x=24, y=555, icon="assets/icons/showeye.png", password=True)
+        self.username = SimpleForm(self.frame, "Password", x=24, y=448, icon="assets/icons/showeye.png", password=True)
 
 
         self.register = RoundButton(self.frame, "Register", x=24, y=726)

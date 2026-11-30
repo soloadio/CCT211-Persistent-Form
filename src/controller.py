@@ -34,7 +34,12 @@ class Controller:
     def handle_register(self):
         username = self.view.registerpage.username.get()
         password = self.view.registerpage.password.get()
-        fullname = self.view.registerpage.fullname.get()
 
-        if username and password and fullname:
-            print("you registered in lol")
+        if self.model.add_user(username, password):
+            print("you registered")
+        else:
+            print("invalid password")
+
+
+    def handle_input_error(self):
+        pass
