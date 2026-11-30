@@ -1,0 +1,68 @@
+import os
+import json
+
+class Database:
+    def __init__(self):
+        folder = os.path.dirname(__file__)
+        self.db_path = os.path.join(folder, 'database.json')
+
+        if os.path.exists(self.db_path):
+            with open(self.db_path, "r") as db:
+                self.users = json.load(db)
+        else:
+            self.users = {}
+
+    def get_user(self, username):
+        return self.users.get(username)
+
+    def add_user(self, username, password):
+        if username not in self.users:
+            self.users[username] = [password, {}]
+            self._save_db()
+            return True
+        return False
+
+    def remove_user(self, username):
+        if username in self.users:
+            del self.users[username]
+            self._save_db()
+            return True
+        return False
+
+    def add_subscription(self, username, subscription_name, subscription_data):
+        if username in self.users and subscription_name not in self.users[username][1]:
+                self.users[username][1][subscription_name] = subscription_data
+                self._save_db()
+                return True
+        return False
+
+    def remove_subscription(self, username, subscription_name):
+        if username in self.users and subscription_name in self.users[username][1]:
+            del self.users[username][1][subscription_name]
+            self._save_db()
+            return True
+        return False
+
+    def update_subscription(self, username, subscription_name, subscription_data):
+        if username in self.users and subscription_name in self.users[username][1]:
+            self.users[username][1][subscription_name] = subscription_data
+            self._save_db()
+            return True
+        return False
+
+    def format_subscription_data(self, cost, category, repetition, start_date, end_date=None):
+        return {
+            "cost": cost,
+            "category": category,
+            "repetition": repetition,
+            "start_date": start_date,
+            "end_date": end_date
+        }
+
+    def _save_db(self):
+        with open(self.db_path, "w") as db:
+            json.dump(self.users, db, indent=4)
+
+if __name__ == "__main__":
+    db = Database()
+    print(db.users)
