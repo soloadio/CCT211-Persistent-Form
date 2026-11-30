@@ -1,1 +1,8 @@
+# Python
 .venv
+__pycache__/
+
+# macos
+.DS_Store
+
+# Windows
