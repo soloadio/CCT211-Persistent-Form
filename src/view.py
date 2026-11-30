@@ -9,5 +9,5 @@ class View:
 
         load_fonts()
 
-        loginpage = LoginPage(master)
-        loginpage.show()
+        self.loginpage = LoginPage(master)
+        self.loginpage.show()

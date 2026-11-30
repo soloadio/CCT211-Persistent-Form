@@ -5,9 +5,9 @@ from view import *
 
 class SubscriptionTracker:
     def __init__(self, master):
-        view = View(master)
-        model = Model()
-        controller = Controller(model, view)
+        self.view = View(master)
+        self.model = Model()
+        self.controller = Controller(self.model, self.view)
 
 
 if __name__ == "__main__":
