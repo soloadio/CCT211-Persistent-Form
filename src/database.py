@@ -22,8 +22,8 @@ class Database:
             return True
         return False
 
-    def remove_user(self, username):
-        if username in self.users:
+    def remove_user(self, username, password):
+        if username in self.users and self.users[username][0] == password:
             del self.users[username]
             self._save_db()
             return True
@@ -63,6 +63,53 @@ class Database:
         with open(self.db_path, "w") as db:
             json.dump(self.users, db, indent=4)
 
+    def __str__(self):
+        return json.dumps(self.users, indent=4)
+
 if __name__ == "__main__":
+
+    users = {
+        "user1": [
+            "password1",
+            {
+                "Spotify": {
+                    "cost": 9.99,
+                    "category": "Streaming & Entertainment",
+                    "repetition": 30,
+                    "start_date": "2023-01-01",
+                    "end_date": "2023-12-31"
+                },
+                "Amazon Prime": {
+                    "cost": 12.99,
+                    "category": "Shopping",
+                    "repetition": 365,
+                    "start_date": "2023-01-01",
+                    "end_date": None
+                }
+            }
+        ],
+        "user2": [
+            "password2",
+            {
+                "Netflix": {
+                    "cost": 15.99,
+                    "category": "Streaming & Entertainment",
+                    "repetition": 30,
+                    "start_date": "2023-01-01",
+                    "end_date": "2023-12-31"
+                }
+            }
+        ]
+    }
+
+    folder = os.path.dirname(__file__)
+    file_path = os.path.join(folder, 'database.json')
+
+    with open(file_path, "w") as db:
+        json.dump(users, db, indent=4)
+
     db = Database()
-    print(db.users)
+    print(db)
+    print("-----------------------------------------------------------------")
+    db.remove_user("user2", "password2")
+    print(db)

@@ -6,3 +6,6 @@ __pycache__/
 .DS_Store
 
 # Windows
+
+# src/
+database.json
