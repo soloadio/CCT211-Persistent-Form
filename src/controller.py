@@ -8,6 +8,21 @@ class Controller:
 
     def setup_buttons(self):
         self.view.loginpage.login.set_command(self.handle_login)
+        self.view.loginpage.label1.bind("<Button-1>", self.handle_switch_to_register)
+        self.view.loginpage.registerlabel.bind("<Button-1>", self.handle_switch_to_register)
+
+        self.view.registerpage.register.set_command(self.handle_register)
+        self.view.registerpage.label1.bind("<Button-1>", self.handle_switch_to_login)
+        self.view.registerpage.loginlabel.bind("<Button-1>", self.handle_switch_to_login)
+
+
+    def handle_switch_to_register(self, event=None):
+        self.view.loginpage.hide()
+        self.view.registerpage.show()
+
+    def handle_switch_to_login(self, event=None):
+        self.view.registerpage.hide()
+        self.view.loginpage.show()
 
     def handle_login(self):
         username = self.view.loginpage.username.get()
@@ -15,3 +30,11 @@ class Controller:
 
         if username and password:
             print("you logged in lol")
+
+    def handle_register(self):
+        username = self.view.registerpage.username.get()
+        password = self.view.registerpage.password.get()
+        fullname = self.view.registerpage.fullname.get()
+
+        if username and password and fullname:
+            print("you registered in lol")

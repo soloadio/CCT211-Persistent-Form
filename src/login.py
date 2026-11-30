@@ -23,8 +23,8 @@ class LoginPage:
         self.subtitle = tk.Label(self.frame, text="Welcome back\nYou’ve been missed!", font=fonts["h2"], fg="#D5D5D5", justify="left")
         self.subtitle.place(x=24, y=175)
 
-        self.username = SimpleForm(self.master, "Username", x=24, y=341)
-        self.password = SimpleForm(self.master, "Password", x=24, y=448, icon="assets/icons/showeye.png", password=True)
+        self.username = SimpleForm(self.frame, "Username", x=24, y=341)
+        self.password = SimpleForm(self.frame, "Password", x=24, y=448, icon="assets/icons/showeye.png", password=True)
 
 
         self.login = RoundButton(self.frame, "Login", x=24, y=726)
@@ -34,7 +34,8 @@ class LoginPage:
         self.registerlabel = tk.Label(self.frame, text="Register", font=fonts["smalltext"], fg="#000000")
         self.registerlabel.place(x=237, y=704)
 
-
     def show(self):
         self.frame.place(x=0, y=0)
 
+    def hide(self):
+        self.frame.place_forget()

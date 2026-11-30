@@ -1,4 +1,5 @@
 from login import LoginPage
+from register import RegisterPage
 from constants import load_fonts, appwidth, appheight
 
 class View:
@@ -11,3 +12,7 @@ class View:
 
         self.loginpage = LoginPage(master)
         self.loginpage.show()
+
+        self.registerpage = RegisterPage(master)
+        self.registerpage.show()
+        self.registerpage.hide()
