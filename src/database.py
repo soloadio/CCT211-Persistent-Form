@@ -29,12 +29,7 @@ class Database:
 
         if os.path.exists(self.db_path):
             with open(self.db_path, "r") as db:
-                self.users = json.load(db)
-                for user in self.users:
-                    for subscription in self.users[user][1]:
-                        self.users[user][1][subscription]["start_date"] = date.fromisoformat(self.users[user][1][subscription]["start_date"])
-                        if self.users[user][1][subscription]["end_date"] is not None:
-                            self.users[user][1][subscription]["end_date"] = date.fromisoformat(self.users[user][1][subscription]["end_date"])
+                self.users = self._convert_to_memory(json.load(db))
         else:
             self.users = {}
 
@@ -121,38 +116,38 @@ class Database:
 
     def check_memory_with_database(self):
         with open(self.db_path, "r") as db: # raise FileNotFoundError if the file doesn't exist
-            current_db = json.load(db)
-            for user in current_db:
-                for subscription in current_db[user][1]:
-                    current_db[user][1][subscription]["start_date"] = date.fromisoformat(current_db[user][1][subscription]["start_date"])
-                    if current_db[user][1][subscription]["end_date"] is not None:
-                        current_db[user][1][subscription]["end_date"] = date.fromisoformat(current_db[user][1][subscription]["end_date"])
-            return self.users == current_db
+            return self.users == self._convert_to_memory(json.load(db))
 
 
     def _save_db(self):
         with open(self.db_path, "w") as db:
-            copy = deepcopy(self.users)
-            for user in copy:
-                for subscription in copy[user][1]:
-                    copy[user][1][subscription]["start_date"] = copy[user][1][subscription]["start_date"].isoformat()
-                    if copy[user][1][subscription]["end_date"] is not None:
-                        copy[user][1][subscription]["end_date"] = copy[user][1][subscription]["end_date"].isoformat()
-
-            json.dump(copy, db, indent=4)
+            json.dump(self._convert_to_json(), db, indent=4)
 
 
-    def __str__(self):
+    def _convert_to_json(self):
         copy = deepcopy(self.users)
         for user in copy:
             for subscription in copy[user][1]:
                 copy[user][1][subscription]["start_date"] = copy[user][1][subscription]["start_date"].isoformat()
                 if copy[user][1][subscription]["end_date"] is not None:
                     copy[user][1][subscription]["end_date"] = copy[user][1][subscription]["end_date"].isoformat()
-        return json.dumps(copy, indent=4)
+        return copy
 
 
-if __name__ == "__main__":
+    def _convert_to_memory(self, db):
+        for user in db:
+            for subscription in db[user][1]:
+                db[user][1][subscription]["start_date"] = date.fromisoformat(db[user][1][subscription]["start_date"])
+                if db[user][1][subscription]["end_date"] is not None:
+                    db[user][1][subscription]["end_date"] = date.fromisoformat(db[user][1][subscription]["end_date"])
+        return db
+
+
+    def __str__(self):
+        return json.dumps(self._convert_to_json(), indent=4)
+
+
+if __name__ == "__main__":  # For testing purposes only
 
     # Create a testing database with some sample users and subscriptions
     users = {
