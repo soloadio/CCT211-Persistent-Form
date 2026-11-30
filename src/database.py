@@ -29,50 +29,56 @@ class Database:
 
         if os.path.exists(self.db_path):
             with open(self.db_path, "r") as db:
-                self.users = self._convert_to_memory(json.load(db))
+                self._users = self._convert_to_memory(json.load(db))
         else:
-            self.users = {}
+            self._users = {}
 
 
-    def get_user(self, username):
-        return self.users.get(username)
+    def user_exists(self, username):
+        return username in self._users
+
+
+    def validate_user(self, username, password):
+        if self.user_exists(username) and self._users[username][0] == password:
+            return True
+        return False
 
 
     def add_user(self, username, password):
-        if username not in self.users:
-            self.users[username] = [password, {}]
+        if username not in self._users:
+            self._users[username] = [password, {}]
             self._save_db()
             return True
         return False
 
 
     def remove_user(self, username, password):
-        if username in self.users and self.users[username][0] == password:
-            del self.users[username]
+        if username in self._users and self._users[username][0] == password:
+            del self._users[username]
             self._save_db()
             return True
         return False
 
 
     def add_subscription(self, username, subscription_name, subscription_data):
-        if username in self.users and subscription_name not in self.users[username][1]:
-                self.users[username][1][subscription_name] = subscription_data
+        if username in self._users and subscription_name not in self._users[username][1]:
+                self._users[username][1][subscription_name] = subscription_data
                 self._save_db()
                 return True
         return False
 
 
     def remove_subscription(self, username, subscription_name):
-        if username in self.users and subscription_name in self.users[username][1]:
-            del self.users[username][1][subscription_name]
+        if username in self._users and subscription_name in self._users[username][1]:
+            del self._users[username][1][subscription_name]
             self._save_db()
             return True
         return False
 
 
     def update_subscription(self, username, subscription_name, subscription_data):
-        if username in self.users and subscription_name in self.users[username][1]:
-            self.users[username][1][subscription_name] = subscription_data
+        if username in self._users and subscription_name in self._users[username][1]:
+            self._users[username][1][subscription_name] = subscription_data
             self._save_db()
             return True
         return False
@@ -116,7 +122,7 @@ class Database:
 
     def check_memory_with_database(self):
         with open(self.db_path, "r") as db: # raise FileNotFoundError if the file doesn't exist
-            return self.users == self._convert_to_memory(json.load(db))
+            return self._users == self._convert_to_memory(json.load(db))
 
 
     def _save_db(self):
@@ -125,7 +131,7 @@ class Database:
 
 
     def _convert_to_json(self):
-        copy = deepcopy(self.users)
+        copy = deepcopy(self._users)
         for user in copy:
             for subscription in copy[user][1]:
                 copy[user][1][subscription]["start_date"] = copy[user][1][subscription]["start_date"].isoformat()
