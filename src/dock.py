@@ -15,25 +15,29 @@ class bottomDock:
         self.canvas = tk.Canvas(self.master, width=appwidth, height=dockheight, highlightthickness=0, bg="#000000")
         self.canvas.place(x=0, y=appheight - dockheight)
 
-        # selected and unselected states
-        dashcolor = "#333333"
-        managecolor = "#333333"
-        if active == "dashboard":
-            dashcolor = cardcolor
-        elif active == "manage":
-            managecolor = cardcolor
+        # the clickable area
+        self.canvas.create_rectangle(58, 0, 138, dockheight, fill="#000000", outline="", tag="dashboard")
+        self.canvas.create_rectangle(255, 0, 335, dockheight, fill="#000000", outline="", tag="manage")
 
         dash_img = Image.open("assets/icons/dashboard.png")
         self.dash_img = ImageTk.PhotoImage(dash_img)
         self.canvas.create_image(98, 40, image=self.dash_img, tag="dashboard")
+        self.canvas.create_text(98, 60, text="Dashboard", font=fonts["smalltext"], fill="#FFFFFF", tag="dashboard")
 
         manage_img = Image.open("assets/icons/manage.png")
         self.manage_img = ImageTk.PhotoImage(manage_img)
         self.canvas.create_image(295, 40, image=self.manage_img, tag="manage")
+        self.canvas.create_text(295, 60, text="Manage", font=fonts["smalltext"], fill="#FFFFFF", tag="manage")
+
+        # selected and unselected states
+        if active == "dashboard":
+            self.canvas.create_line(86, 20, 110, 20, fill="#FFFFFF", width=3, tag="dashboard", capstyle="round")
+        elif active == "manage":
+            self.canvas.create_line(283, 20, 307, 20, fill="#FFFFFF", width=3, tag="manage", capstyle="round")
 
         middle = appwidth / 2
         self.canvas.create_oval(middle - 27, 13, middle + 27, 67, fill=cardcolor, outline="", tag="add")
-        self.canvas.create_text(middle, 37, text="+", font=("Segoe UI", -40), fill="#000000", tag="add")
+        self.canvas.create_text(middle, 36, text="+", font=("Segoe UI", -40), fill="#000000", tag="add")
 
         self.canvas.tag_bind("dashboard", "<Button-1>", self.handle_dashboard)
         self.canvas.tag_bind("add", "<Button-1>", self.handle_add)
