@@ -6,8 +6,9 @@ from widgets import *
 dockheight = 80
 
 class bottomDock:
-    def __init__(self, master, active="manage"):
+    def __init__(self, master, active=""):
         self.master = master
+        # these are empty for what each button does, a function would be put in them later
         self.dashboard_command = None
         self.add_command = None
         self.manage_command = None
@@ -39,10 +40,11 @@ class bottomDock:
         self.canvas.create_oval(middle - 27, 13, middle + 27, 67, fill=cardcolor, outline="", tag="add")
         self.canvas.create_text(middle, 36, text="+", font=("Segoe UI", -40), fill="#000000", tag="add")
 
-        self.canvas.tag_bind("dashboard", "<Button-1>", self.handle_dashboard)
+        self.canvas.tag_bind("dashboard", "<Button-1>", self.handle_dashboard) #learnt tags from O'reilly textbook ch9
         self.canvas.tag_bind("add", "<Button-1>", self.handle_add)
         self.canvas.tag_bind("manage", "<Button-1>", self.handle_manage)
 
+    #set_ methods puts a function in the slot and then handle_ runs it if the button is clicked, controller decides
     def set_dashboard_command(self, command):
         self.dashboard_command = command
 
