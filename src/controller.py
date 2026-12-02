@@ -27,9 +27,13 @@ class Controller:
     def handle_login(self):
         username = self.view.loginpage.username.get()
         password = self.view.loginpage.password.get()
-
-        if username and password:
+        if self.model.db.validate_user(username, password):
             print("you logged in lol")
+            expenses, yearly_expense, total_spending, upcoming = self.model.get_dashboard_data(username)
+            self.view.loginpage.hide()
+            self.view.show_dashboard(expenses, yearly_expense, total_spending, upcoming)
+        else:
+            self.view.loginpage.show_error()
 
     def handle_register(self):
         username = self.view.registerpage.username.get()

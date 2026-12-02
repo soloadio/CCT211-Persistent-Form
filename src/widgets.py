@@ -103,3 +103,15 @@ class RoundButton:
 
     def set_command(self, command):
         self.canvas.bind("<Button-1>", lambda x: command())
+
+class UpcomingCharge:
+    def __init__(self, master, x, y, name, subtitle, price):
+        self.canvas = tk.Canvas(master, width=362, height=69,bg=master["bg"], highlightthickness=0)
+        self.canvas.place(x=x, y=y)
+
+        RoundRectangle(self.canvas, 0, 0, 362, 69,radius=18, fill="#C0C0C0", outline="")
+        RoundRectangle(self.canvas, 10, 9, 61, 60,radius=12, fill="#DDDDDD", outline="")
+        
+        self.canvas.create_text(66, 18, text=name,font=fonts["smalltext"],fill=textcolour1, anchor="nw")
+        self.canvas.create_text(66, 36, text=subtitle,font=("Arial", 9),fill="#666666", anchor="nw")
+        self.canvas.create_text(345, 29, text=price,font=fonts["smalltext"],fill=textcolour1, anchor="e")

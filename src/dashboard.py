@@ -1,0 +1,118 @@
+import tkinter as tk
+from constants import fonts, textcolour1, appwidth, appheight, load_fonts
+from widgets import RoundRectangle, UpcomingCharge
+
+class DashboardPage:
+    def __init__(self, master, expenses, yearly_expense, total_spending, upcoming):
+        self.master = master
+        self.frame = tk.Frame(self.master, width=appwidth, height=appheight)
+
+        # Application header
+        self.header = tk.Label(self.frame, text="Subscription Tracker",font=fonts["text"], fg=textcolour1)
+        self.header.place(x=100, y=22, width=193, height=36)
+
+        self.title = tk.Label(self.frame, text="Dashboard", font=fonts["h1"], fg=textcolour1)
+        self.title.place(x=26, y=86)
+
+        # Monthly Expense Chart
+        self.monthlychart = tk.Canvas(self.frame,width=361,height=164,bg=self.frame["bg"],highlightthickness=0)
+        self.monthlychart.place(x=16, y=154)
+        self.monthlyrectangle = RoundRectangle(self.monthlychart,0, 0, 361, 164,radius=24,fill="#FFFFFF",outline="")
+
+        # chart labels
+        self.monthlychart.create_text(16, 8,text="Monthly Expense ($)",font=fonts["text"],anchor="nw")
+        months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun","Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        #test expense data
+        #expenses = [58, 36, 52, 66, 24, 31,39, 40, 32, 59, 51, 21]
+
+        # Dynamic chart
+        max_value = max(expenses)
+        if max_value == 0:
+            max_value = 1
+
+        graph_top = 50
+        graph_bottom = 139
+        graph_height = graph_bottom - graph_top
+        scale = graph_height / max_value
+
+        #bars
+        for i in range(len(expenses)):
+            x1 = 18.5 + i * 28
+            x2 = x1 + 15
+
+            y1 = graph_bottom - expenses[i] * scale
+            y2 = graph_bottom
+            if expenses[i] > 0:
+                RoundRectangle(self.monthlychart,x1, y1, x2, y2,radius=min(7.5, (y2 - y1) / 2),fill="#333333",outline="")
+
+            # larger expense label
+            amount = expenses[i]
+            if amount >= 1000000000:
+                amount_text = f"{amount / 1000000000:.1f}B"
+            elif amount >= 1000000:
+                amount_text = f"{amount / 1000000:.1f}M"
+            elif amount >= 1000:
+                amount_text = f"{amount / 1000:.1f}K"
+            else:
+                amount_text = f"{amount:g}"
+
+            # Expense value above each bar
+            self.monthlychart.create_text(x1 + 7.5, y1 - 4, text=amount_text, font=fonts["smalltext"], anchor="s")
+
+            # Month label
+            self.monthlychart.create_text(x1 + 7.5, 150, text=months[i], font=fonts["smalltext"], fill="#999999")
+
+        #yearly expense window
+        self.yearlycard = tk.Canvas(self.frame,width=173,height=164,bg=self.frame["bg"],highlightthickness=0)
+        self.yearlyrectangle = RoundRectangle(self.yearlycard, 0, 0, 173, 164, radius=24, fill="#FFFFFF", outline="")
+        self.yearlycard.place(x=16, y=334)
+        self.yearlycard.create_text(86.5, 30, text="Yearly Expense ($)", font=fonts["text"], anchor="n")
+
+        #calculate yearly spending
+        #yearly_spending = sum(expenses)
+        self.yearlycard.create_text(86.5, 82, text=f"${yearly_expense:,.0f}", font=fonts["h2"], fill=textcolour1, anchor="center")
+        self.yearlycard.create_text(86.5, 114,text="Per year",font=fonts["smalltext"],fill="#999999")
+
+        #total spend window
+        self.totalcard = tk.Canvas(self.frame,width=173,height=164,bg=self.frame["bg"],highlightthickness=0)
+        self.totalrectangle = RoundRectangle(self.totalcard, 0, 0, 173, 164, radius=24, fill="#FFFFFF", outline="")
+        self.totalcard.place(x=205, y=334)
+        self.totalcard.create_text(86.5, 30, text="Total Spending ($)", font=fonts["text"], anchor="n")
+        
+        #calculate total
+        self.totalcard.create_text(86.5, 82,text=f"{total_spending:.1f}",font=fonts["h1"],fill=textcolour1)
+        self.totalcard.create_text(86.5, 114,text="All time",font=fonts["smalltext"],fill="#999999")
+
+        # Upcoming charges
+        self.title = tk.Label(self.frame, text="Upcoming Charges:", font=fonts["h2"], fg=textcolour1)
+        self.title.place(x=26, y=516)
+        for i in range(len(upcoming)):
+            subscription = upcoming[i]
+
+            name = subscription["name"]
+            category = subscription["category"]
+            cost = subscription["cost"]
+            renewal = subscription["renewal_date"].strftime("%b %d")
+            subtitle = f"{category} - {renewal}"
+            price = f"${cost:.2f}"
+
+            upcoming_charge = UpcomingCharge(self.frame, x=16, y=560 + i * 85, name=name, subtitle=subtitle, price=price)
+
+    def show(self):
+        self.frame.place(x=0, y=0)
+
+    def hide(self):
+        self.frame.place_forget()
+
+# test run
+if __name__ == "__main__":
+    root = tk.Tk()
+    root.title("Subscription Tracker")
+    root.geometry(f"{appwidth}x{appheight}")
+
+    load_fonts()
+
+    dashboard = DashboardPage(root)
+    dashboard.show()
+
+    root.mainloop()

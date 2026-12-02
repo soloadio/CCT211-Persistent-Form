@@ -2,6 +2,7 @@ import tkinter as tk
 from constants import fonts, textcolour1, appwidth, appheight
 from PIL import Image, ImageTk
 from widgets import *
+from tkinter import messagebox
 
 
 class LoginPage:
@@ -33,6 +34,9 @@ class LoginPage:
         self.label1.place(x=102, y=704)
         self.registerlabel = tk.Label(self.frame, text="Register", font=fonts["smalltext"], fg="#000000")
         self.registerlabel.place(x=237, y=704)
+
+    def show_error(self):
+        messagebox.showerror("Login Failed", "Invalid username or password.")
 
     def show(self):
         self.frame.place(x=0, y=0)

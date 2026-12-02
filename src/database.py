@@ -82,7 +82,12 @@ class Database:
             self._save_db()
             return True
         return False
+    
+    def get_subscriptions(self, username):
+        if self.user_exists(username):
+            return self._users[username][1]
 
+        return {}
 
     def format_subscription_data(self, cost, category, repetition, start_date, end_date=None):
         if not isinstance(cost, (int, float)) or cost < 0:
