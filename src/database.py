@@ -83,6 +83,11 @@ class Database:
             return True
         return False
 
+    def get_subscriptions(self, username):
+        if username in self._users:
+            return self._users[username][1]
+        return {}
+
 
     def format_subscription_data(self, cost, category, repetition, start_date, end_date=None):
         if not isinstance(cost, (int, float)) or cost < 0:
