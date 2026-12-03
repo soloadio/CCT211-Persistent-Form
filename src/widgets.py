@@ -1,5 +1,5 @@
 import tkinter as tk
-from constants import fonts, textcolour1, appwidth, appheight, bgcolor
+from constants import fonts, textcolour1, appwidth, appheight, bgcolor, cardcolor
 from PIL import Image, ImageTk
 
 
@@ -103,3 +103,41 @@ class RoundButton:
 
     def set_command(self, command):
         self.canvas.bind("<Button-1>", lambda x: command())
+
+class SubscriptionCard:
+    def __init__(self, master, name, category, price, width=345, height=83, radius=16):
+        self.name = name
+        self.frame = tk.Frame(master, bg=bgcolor)
+
+        self.canvas = tk.Canvas(self.frame, width=width, height=height, highlightthickness=0, bg=bgcolor)
+        self.canvas.pack()
+        self.round_rectangle = RoundRectangle(self.canvas, 0, 0, width, height, radius=radius, fill=cardcolor, outline="")
+
+        self.content = tk.Frame(self.canvas, bg=cardcolor)
+        self.canvas.create_window(radius, 0, window=self.content, anchor="nw", width=width - 2 * radius, height=height)
+
+        # for longer names
+        shown = name
+        if len(name) > 14:
+            shown = name[:13] + "..."
+
+        self.textframe = tk.Fame(self.content, bg=cardcolor)
+        self.textframe.pack(side="left", padx=(8, 0))
+
+        self.namelabel = tk.Label(self.textframe, text=shown, font=fonts["h2"], fg="#000000", bg=cardcolor)
+        self.namelabel.pack(anchor="w")
+
+        self.categorylabel = tk.Label(self.textframe, text=category, font=fonts["smalltext"], fg="#777777", bg=cardcolor)
+        self.categorylabel.pack(anchor="w")
+
+        self.more = tk.Canvas(self.content, width=26, height=26, highlightthickness=0, bg=cardcolor)
+        self.more.create_oval(0, 0, 25, 25, fill=bgcolor, outline="")
+        self.more.create_text(13, 13, text="...", font=fonts["smalltext"], fill="#999999")
+        self.more.pack(side="right", padx=(0, 4))
+
+        self.pricelabel = tk.Label(self.content, text=price, font=fonts["text"], fg="#000000", bg=cardcolor)
+        self.pricelabel.pack(side="right", padx=12)
+
+    def set_more_command(self, command):
+        # this gets the subscription name and also the click event
+        self.more.bind("<Button-1>", lambda event: command(self.name, event))
