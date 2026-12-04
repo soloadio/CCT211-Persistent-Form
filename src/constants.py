@@ -2,6 +2,9 @@ from tkinter import font
 
 textcolour1 = "#000000"
 textcolour2 = "#D5D5D5"
+bgcolor = "#FFFFFF"
+cardcolor = "#E5E5E5"
+lightcolor = "#F4F4F4"
 appwidth = 393
 appheight = 852
 

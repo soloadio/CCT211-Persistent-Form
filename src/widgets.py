@@ -1,21 +1,21 @@
 import tkinter as tk
-from constants import fonts, textcolour1, appwidth, appheight
+from constants import fonts, textcolour1, appwidth, appheight, bgcolor, cardcolor
 from PIL import Image, ImageTk
 
 
 class SimpleForm:
     def __init__(self, master, labeltext, width=345, height=61, x=0, y=0, icon=None, password=False):
         self.master = master
-        self.frame = tk.Frame(self.master)
-        self.formlabel = tk.Label(self.frame, text=labeltext, font=fonts["text"], fg="#000000")
+        self.frame = tk.Frame(self.master, bg=bgcolor)
+        self.formlabel = tk.Label(self.frame, text=labeltext, font=fonts["text"], fg="#000000", bg=bgcolor)
         self.formlabel.pack(anchor="w")
 
-        self.box = tk.Canvas(self.frame, width=345, height=61, highlightthickness=0)
+        self.box = tk.Canvas(self.frame, width=345, height=61, highlightthickness=0, bg=bgcolor)
         self.box.pack()
-        self.round_rectangle = RoundRectangle(self.box, 1, 1, 344, 60, radius=16, outline="#000000", width=1)
+        self.round_rectangle = RoundRectangle(self.box, 1, 1, 344, 60, radius=16, outline="#000000", width=1, fill=bgcolor)
 
         input = tk.StringVar()
-        self.entry = tk.Entry(self.box, textvariable=input, font=fonts["text"], highlightthickness=0, bd=0, relief="flat", bg=self.box["bg"])
+        self.entry = tk.Entry(self.box, textvariable=input, font=fonts["text"], highlightthickness=0, bd=0, relief="flat", bg=bgcolor, fg="#000000", insertbackground="#000000")
 
         self.placeholder = "Enter " + labeltext
         self.password = password
@@ -93,7 +93,7 @@ class RoundRectangle:
 
 class RoundButton:
     def __init__(self, master, text, width=345, height=61, x=0, y=0, bg="#000000", fg="#FFFFFF", hovercolor="#333333", radius=16):
-        self.canvas = tk.Canvas(master, width=width, height=height, highlightthickness=0)
+        self.canvas = tk.Canvas(master, width=width, height=height, highlightthickness=0, bg=bgcolor)
         self.rect = RoundRectangle(self.canvas, 0, 0, width, height, radius=radius, fill=bg, outline="")
         self.canvas.create_text(width // 2, height // 2, text=text, font=fonts["text"], fill=fg)
         self.canvas.place(x=x, y=y)
@@ -115,3 +115,40 @@ class UpcomingCharge:
         self.canvas.create_text(66, 18, text=name,font=fonts["smalltext"],fill=textcolour1, anchor="nw")
         self.canvas.create_text(66, 36, text=subtitle,font=("Arial", 9),fill="#666666", anchor="nw")
         self.canvas.create_text(345, 29, text=price,font=fonts["smalltext"],fill=textcolour1, anchor="e")
+class SubscriptionCard:
+    def __init__(self, master, name, category, price, width=345, height=83, radius=16):
+        self.name = name
+        self.frame = tk.Frame(master, bg=bgcolor)
+
+        self.canvas = tk.Canvas(self.frame, width=width, height=height, highlightthickness=0, bg=bgcolor)
+        self.canvas.pack()
+        self.round_rectangle = RoundRectangle(self.canvas, 0, 0, width, height, radius=radius, fill=cardcolor, outline="")
+
+        self.content = tk.Frame(self.canvas, bg=cardcolor)
+        self.canvas.create_window(radius, 0, window=self.content, anchor="nw", width=width - 2 * radius, height=height)
+
+        # for longer names
+        shown = name
+        if len(name) > 14:
+            shown = name[:13] + "..."
+
+        self.textframe = tk.Fame(self.content, bg=cardcolor)
+        self.textframe.pack(side="left", padx=(8, 0))
+
+        self.namelabel = tk.Label(self.textframe, text=shown, font=fonts["h2"], fg="#000000", bg=cardcolor)
+        self.namelabel.pack(anchor="w")
+
+        self.categorylabel = tk.Label(self.textframe, text=category, font=fonts["smalltext"], fg="#777777", bg=cardcolor)
+        self.categorylabel.pack(anchor="w")
+
+        self.more = tk.Canvas(self.content, width=26, height=26, highlightthickness=0, bg=cardcolor)
+        self.more.create_oval(0, 0, 25, 25, fill=bgcolor, outline="")
+        self.more.create_text(13, 13, text="...", font=fonts["smalltext"], fill="#999999")
+        self.more.pack(side="right", padx=(0, 4))
+
+        self.pricelabel = tk.Label(self.content, text=price, font=fonts["text"], fg="#000000", bg=cardcolor)
+        self.pricelabel.pack(side="right", padx=12)
+
+    def set_more_command(self, command):
+        # this gets the subscription name and also the click event
+        self.more.bind("<Button-1>", lambda event: command(self.name, event))
