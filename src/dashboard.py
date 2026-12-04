@@ -1,26 +1,31 @@
 import tkinter as tk
-from constants import fonts, textcolour1, appwidth, appheight, load_fonts
+from constants import fonts, textcolour1, appwidth, appheight, load_fonts, bgcolor, cardcolor
 from widgets import RoundRectangle, UpcomingCharge
+from dock import bottomDock
 
 class DashboardPage:
     def __init__(self, master, expenses, yearly_expense, total_spending, upcoming):
         self.master = master
-        self.frame = tk.Frame(self.master, width=appwidth, height=appheight)
+        self.frame = tk.Frame(self.master, width=appwidth, height=appheight, bg=bgcolor)
 
-        # Application header
-        self.header = tk.Label(self.frame, text="Subscription Tracker",font=fonts["text"], fg=textcolour1)
+        self.background = tk.Canvas(self.frame, width=appwidth, height=appheight, highlightthickness=0, bg="#000000")
+        self.background.place(x=0, y=0)
+        self.panel = RoundRectangle(self.background, 0, 78, appwidth, appheight + 60, radius=40, fill=bgcolor, outline="")
+
+        # Application header (black area with white text on top like the wireframes)
+        self.header = tk.Label(self.frame, text="Subscription Tracker",font=fonts["text"], fg="#FFFFFF", bg="#000000")
         self.header.place(x=100, y=22, width=193, height=36)
 
-        self.title = tk.Label(self.frame, text="Dashboard", font=fonts["h1"], fg=textcolour1)
+        self.title = tk.Label(self.frame, text="Dashboard", font=fonts["h1"], fg=textcolour1, bg=bgcolor)
         self.title.place(x=26, y=86)
 
         # Monthly Expense Chart
-        self.monthlychart = tk.Canvas(self.frame,width=361,height=164,bg=self.frame["bg"],highlightthickness=0)
+        self.monthlychart = tk.Canvas(self.frame,width=361,height=164,bg=bgcolor,highlightthickness=0)
         self.monthlychart.place(x=16, y=154)
-        self.monthlyrectangle = RoundRectangle(self.monthlychart,0, 0, 361, 164,radius=24,fill="#FFFFFF",outline="")
+        self.monthlyrectangle = RoundRectangle(self.monthlychart,0, 0, 361, 164,radius=24,fill=cardcolor,outline="")
 
         # chart labels
-        self.monthlychart.create_text(16, 8,text="Monthly Expense ($)",font=fonts["text"],anchor="nw")
+        self.monthlychart.create_text(16, 8,text="Monthly Expense ($)",font=fonts["text"],anchor="nw", fill="#000000")
         months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun","Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
         #test expense data
         #expenses = [58, 36, 52, 66, 24, 31,39, 40, 32, 59, 51, 21]
@@ -57,16 +62,16 @@ class DashboardPage:
                 amount_text = f"{amount:g}"
 
             # Expense value above each bar
-            self.monthlychart.create_text(x1 + 7.5, y1 - 4, text=amount_text, font=fonts["smalltext"], anchor="s")
+            self.monthlychart.create_text(x1 + 7.5, y1 - 4, text=amount_text, font=fonts["smalltext"], anchor="s", fill="#000000")
 
             # Month label
             self.monthlychart.create_text(x1 + 7.5, 150, text=months[i], font=fonts["smalltext"], fill="#999999")
 
         #yearly expense window
         self.yearlycard = tk.Canvas(self.frame,width=173,height=164,bg=self.frame["bg"],highlightthickness=0)
-        self.yearlyrectangle = RoundRectangle(self.yearlycard, 0, 0, 173, 164, radius=24, fill="#FFFFFF", outline="")
+        self.yearlyrectangle = RoundRectangle(self.yearlycard, 0, 0, 173, 164, radius=24, fill=cardcolor, outline="")
         self.yearlycard.place(x=16, y=334)
-        self.yearlycard.create_text(86.5, 30, text="Yearly Expense ($)", font=fonts["text"], anchor="n")
+        self.yearlycard.create_text(86.5, 30, text="Yearly Expense ($)", font=fonts["text"], anchor="n", fill="#000000")
 
         #calculate yearly spending
         #yearly_spending = sum(expenses)
@@ -74,17 +79,17 @@ class DashboardPage:
         self.yearlycard.create_text(86.5, 114,text="Per year",font=fonts["smalltext"],fill="#999999")
 
         #total spend window
-        self.totalcard = tk.Canvas(self.frame,width=173,height=164,bg=self.frame["bg"],highlightthickness=0)
-        self.totalrectangle = RoundRectangle(self.totalcard, 0, 0, 173, 164, radius=24, fill="#FFFFFF", outline="")
+        self.totalcard = tk.Canvas(self.frame,width=173,height=164,bg=bgcolor,highlightthickness=0)
+        self.totalrectangle = RoundRectangle(self.totalcard, 0, 0, 173, 164, radius=24, fill=cardcolor, outline="")
         self.totalcard.place(x=205, y=334)
-        self.totalcard.create_text(86.5, 30, text="Total Spending ($)", font=fonts["text"], anchor="n")
+        self.totalcard.create_text(86.5, 30, text="Total Spending ($)", font=fonts["text"], anchor="n", fill="#000000")
         
         #calculate total
         self.totalcard.create_text(86.5, 82,text=f"{total_spending:.1f}",font=fonts["h1"],fill=textcolour1)
         self.totalcard.create_text(86.5, 114,text="All time",font=fonts["smalltext"],fill="#999999")
 
         # Upcoming charges
-        self.title = tk.Label(self.frame, text="Upcoming Charges:", font=fonts["h2"], fg=textcolour1)
+        self.title = tk.Label(self.frame, text="Upcoming Charges:", font=fonts["h2"], fg=textcolour1, bg=bgcolor)
         self.title.place(x=26, y=516)
         for i in range(len(upcoming)):
             subscription = upcoming[i]
@@ -98,6 +103,8 @@ class DashboardPage:
 
             upcoming_charge = UpcomingCharge(self.frame, x=16, y=560 + i * 85, name=name, subtitle=subtitle, price=price)
 
+        self.dock = bottomDock(self.frame, active="dashboard")
+
     def show(self):
         self.frame.place(x=0, y=0)
 
@@ -106,13 +113,20 @@ class DashboardPage:
 
 # test run
 if __name__ == "__main__":
+    from datetime import date
     root = tk.Tk()
     root.title("Subscription Tracker")
     root.geometry(f"{appwidth}x{appheight}")
 
     load_fonts()
 
-    dashboard = DashboardPage(root)
+    expenses = [58, 36, 52, 66, 24, 31, 39, 40, 32, 59, 51, 21]
+    upcoming = [
+        {"name": "Netflix", "category": "Streaming & Entertainment", "cost": 15.99, "renewal_date": date(2026, 12, 12)},
+        {"name": "Spotify", "category": "Streaming & Entertainment", "cost": 9.99, "renewal_date": date(2026, 12, 15)},
+    ]
+
+    dashboard = DashboardPage(root, expenses, sum(expenses), 1234.5, upcoming)
     dashboard.show()
 
     root.mainloop()
