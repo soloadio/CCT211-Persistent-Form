@@ -47,3 +47,22 @@ class Controller:
 
     def handle_input_error(self):
         pass
+
+    def show_dashboard(self):
+        expenses, yearly_expense, total_spending, upcoming = self.model.get_dashboard_data(self.username)
+        self.view.show_dashboard(expenses, yearly_expense, total_spending, upcoming)
+        self.view.dashboardpage.dock.set_manage_command(self.handle_switch_to_manage)
+
+    def handle_switch_to_manage(self):
+        self.view.dashboardpage.hide()
+        self.view.managepage.load(self.model.get_subscriptions(self.username))
+        self.view.managepage.show()
+
+    def handle_switch_to_dashboard(self):
+        self.view.managepage.hide()
+        self.show_dashboard()
+
+    def handle_delete_subscription(self, name):
+        self.model.remove_subscription(self.username, name)
+        self.view.managepage.load(self.model.get_subscriptions(self.username))
+

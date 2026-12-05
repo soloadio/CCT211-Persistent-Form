@@ -115,6 +115,7 @@ class UpcomingCharge:
         self.canvas.create_text(66, 18, text=name,font=fonts["smalltext"],fill=textcolour1, anchor="nw")
         self.canvas.create_text(66, 36, text=subtitle,font=("Arial", 9),fill="#666666", anchor="nw")
         self.canvas.create_text(345, 29, text=price,font=fonts["smalltext"],fill=textcolour1, anchor="e")
+
 class SubscriptionCard:
     def __init__(self, master, name, category, price, width=345, height=83, radius=16):
         self.name = name
@@ -132,7 +133,7 @@ class SubscriptionCard:
         if len(name) > 14:
             shown = name[:13] + "..."
 
-        self.textframe = tk.Fame(self.content, bg=cardcolor)
+        self.textframe = tk.Frame(self.content, bg=cardcolor)
         self.textframe.pack(side="left", padx=(8, 0))
 
         self.namelabel = tk.Label(self.textframe, text=shown, font=fonts["h2"], fg="#000000", bg=cardcolor)
