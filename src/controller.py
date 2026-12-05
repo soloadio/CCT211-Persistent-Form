@@ -2,7 +2,7 @@ class Controller:
     def __init__(self, model, view):
         self.model = model
         self.view = view
-
+        self.username = None
         self.setup_buttons()
 
 
@@ -14,6 +14,9 @@ class Controller:
         self.view.registerpage.register.set_command(self.handle_register)
         self.view.registerpage.label1.bind("<Button-1>", self.handle_switch_to_login)
         self.view.registerpage.loginlabel.bind("<Button-1>", self.handle_switch_to_login)
+
+        self.view.managepage.set_delete_command(self.handle_delete_subscription)
+        self.view.managepage.dock.set_dashboard_command(self.handle_switch_to_dashboard)
 
 
     def handle_switch_to_register(self, event=None):
@@ -29,9 +32,9 @@ class Controller:
         password = self.view.loginpage.password.get()
         if self.model.db.validate_user(username, password):
             print("you logged in lol")
-            expenses, yearly_expense, total_spending, upcoming = self.model.get_dashboard_data(username)
+            self.username = username
             self.view.loginpage.hide()
-            self.view.show_dashboard(expenses, yearly_expense, total_spending, upcoming)
+            self.show_dashboard()
         else:
             self.view.loginpage.show_error()
 

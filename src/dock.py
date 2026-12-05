@@ -16,33 +16,27 @@ class bottomDock:
         self.canvas = tk.Canvas(self.master, width=appwidth, height=dockheight, highlightthickness=0, bg="#000000")
         self.canvas.place(x=0, y=appheight - dockheight)
 
-        # the clickable area
-        self.canvas.create_rectangle(58, 0, 138, dockheight, fill="#000000", outline="", tag="dashboard")
-        self.canvas.create_rectangle(255, 0, 335, dockheight, fill="#000000", outline="", tag="manage")
-
         dash_img = Image.open("assets/icons/dashboard.png")
         self.dash_img = ImageTk.PhotoImage(dash_img)
-        self.canvas.create_image(98, 40, image=self.dash_img, tag="dashboard")
-        self.canvas.create_text(98, 60, text="Dashboard", font=fonts["smalltext"], fill="#FFFFFF", tag="dashboard")
+        self.canvas.create_image(98, 40, image=self.dash_img)
+        self.canvas.create_text(98, 60, text="Dashboard", font=fonts["smalltext"], fill="#FFFFFF")
 
         manage_img = Image.open("assets/icons/manage.png")
         self.manage_img = ImageTk.PhotoImage(manage_img)
-        self.canvas.create_image(295, 40, image=self.manage_img, tag="manage")
-        self.canvas.create_text(295, 60, text="Manage", font=fonts["smalltext"], fill="#FFFFFF", tag="manage")
+        self.canvas.create_image(295, 40, image=self.manage_img)
+        self.canvas.create_text(295, 60, text="Manage", font=fonts["smalltext"], fill="#FFFFFF")
 
         # selected and unselected states
         if active == "dashboard":
-            self.canvas.create_line(86, 20, 110, 20, fill="#FFFFFF", width=3, tag="dashboard", capstyle="round")
+            self.canvas.create_line(86, 20, 110, 20, fill="#FFFFFF", width=3, capstyle="round")
         elif active == "manage":
-            self.canvas.create_line(283, 20, 307, 20, fill="#FFFFFF", width=3, tag="manage", capstyle="round")
+            self.canvas.create_line(283, 20, 307, 20, fill="#FFFFFF", width=3, capstyle="round")
 
         middle = appwidth / 2
-        self.canvas.create_oval(middle - 27, 13, middle + 27, 67, fill=cardcolor, outline="", tag="add")
-        self.canvas.create_text(middle, 36, text="+", font=("Segoe UI", -40), fill="#000000", tag="add")
+        self.canvas.create_oval(middle - 27, 13, middle + 27, 67, fill=cardcolor, outline="")
+        self.canvas.create_text(middle, 36, text="+", font=("Segoe UI", -40), fill="#000000")
 
-        self.canvas.tag_bind("dashboard", "<Button-1>", self.handle_dashboard) #learnt tags from O'reilly textbook ch9
-        self.canvas.tag_bind("add", "<Button-1>", self.handle_add)
-        self.canvas.tag_bind("manage", "<Button-1>", self.handle_manage)
+        self.canvas.bind("<Button-1>", self.handle_click)
 
     #set_ methods puts a function in the slot and then handle_ runs it if the button is clicked, controller decides
     def set_dashboard_command(self, command):
@@ -65,6 +59,14 @@ class bottomDock:
     def handle_manage(self, event=None):
         if self.manage_command:
             self.manage_command()
+
+    def handle_click(self, event):
+        if 58 <= event.x <= 138:
+            self.handle_dashboard()
+        elif 255 <= event.x <= 335:
+            self.handle_manage()
+        elif appwidth / 2 - 27 <= event.x <= appwidth / 2 + 27:
+            self.handle_add()
 
 # just for testing 
 if __name__ == "__main__":
