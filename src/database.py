@@ -1,5 +1,6 @@
 import os
 import json
+import math
 from copy import deepcopy
 from datetime import date
 
@@ -90,7 +91,11 @@ class Database:
         return {}
 
     def format_subscription_data(self, cost, category, repetition, start_date, end_date=None):
-        if not isinstance(cost, (int, float)) or cost < 0:
+        if (
+            not isinstance(cost, (int, float))
+            or cost < 0
+            or (isinstance(cost, float) and not math.isfinite(cost))
+        ):
             raise ValueError("Cost must be a non-negative number.")
 
         if category not in categories:

@@ -5,7 +5,7 @@ from widgets import *
 from tkinter import messagebox
 
 
-class EntryPage:
+class EntryPage(Page):
     def __init__(self, master, type):
         """
         Type is either login or register
@@ -63,12 +63,6 @@ class EntryPage:
 
     def show_error(self):
         messagebox.showerror(f"{self.type.capitalize()} Failed", "Invalid username or password.")
-
-    def show(self):
-        self.frame.place(x=0, y=0)
-
-    def hide(self):
-        self.frame.place_forget()
 
 class LoginPage(EntryPage):
     def __init__(self, master):

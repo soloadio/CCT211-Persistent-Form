@@ -1,9 +1,9 @@
 import tkinter as tk
 from constants import fonts, textcolour1, appwidth, appheight, load_fonts, bgcolor, cardcolor
-from widgets import RoundRectangle, UpcomingCharge
+from widgets import RoundRectangle, UpcomingCharge, Page
 from dock import bottomDock
 
-class DashboardPage:
+class DashboardPage(Page):
     def __init__(self, master, expenses, yearly_expense, total_spending, upcoming):
         self.master = master
         self.frame = tk.Frame(self.master, width=appwidth, height=appheight, bg=bgcolor)
@@ -130,9 +130,3 @@ class DashboardPage:
         self.scroll_winow.yview_scroll(int(-event.delta / 120), "units")
 
         self.dock = bottomDock(self.frame, active="dashboard")
-
-    def show(self):
-        self.frame.place(x=0, y=0)
-
-    def hide(self):
-        self.frame.place_forget()

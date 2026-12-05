@@ -25,3 +25,13 @@ class Model:
 
     def remove_subscription(self, username, name):
         return self.db.remove_subscription(username, name)
+
+    def add_subscription(self, username, name, cost, category, repetition, start_date, end_date=None):
+        subscription_data = self.db.format_subscription_data(
+            cost,
+            category,
+            repetition,
+            start_date,
+            end_date,
+        )
+        return self.db.add_subscription(username, name, subscription_data)

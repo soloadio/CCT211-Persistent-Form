@@ -2,6 +2,13 @@ import tkinter as tk
 from constants import fonts, textcolour1, appwidth, appheight, bgcolor, cardcolor
 from PIL import Image, ImageTk
 
+class Page:
+    def show(self):
+        self.frame.place(x=0, y=0)
+
+    def hide(self):
+        self.frame.place_forget()
+
 
 class SimpleForm:
     def __init__(self, master, labeltext, width=345, height=61, x=0, y=0, icon=None, password=False):
