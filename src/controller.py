@@ -19,6 +19,7 @@ class Controller:
 
         self.view.managepage.set_delete_command(self.handle_delete_subscription)
         self.view.managepage.dock.set_dashboard_command(self.handle_switch_to_dashboard)
+        self.view.managepage.dock.set_add_command(self.handle_switch_to_newsub_from_manage)
 
 
     def handle_switch_entrypage(self, hidepage, showpage, event=None):
@@ -48,6 +49,7 @@ class Controller:
         expenses, yearly_expense, total_spending, upcoming = self.model.get_dashboard_data(self.username)
         self.view.show_dashboard(expenses, yearly_expense, total_spending, upcoming)
         self.view.dashboardpage.dock.set_manage_command(self.handle_switch_to_manage)
+        self.view.dashboardpage.dock.set_add_command(self.handle_switch_to_newsub_from_dashboard)
 
     def handle_switch_to_manage(self):
         self.view.dashboardpage.hide()
@@ -56,6 +58,18 @@ class Controller:
 
     def handle_switch_to_dashboard(self):
         self.view.managepage.hide()
+        self.show_dashboard()
+
+    def handle_switch_to_newsub_from_dashboard(self):
+        self.view.dashboardpage.hide()
+        self.view.newsubpage.show()
+
+    def handle_switch_to_newsub_from_manage(self):
+        self.view.managepage.hide()
+        self.view.newsubpage.show()
+
+    def handle_switch_to_dashboard_from_newsub(self):
+        self.view.newsubpage.hide()
         self.show_dashboard()
 
     def handle_delete_subscription(self, name):
