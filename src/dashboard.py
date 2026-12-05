@@ -1,9 +1,9 @@
 import tkinter as tk
 from constants import fonts, textcolour1, appwidth, appheight, load_fonts, bgcolor, cardcolor
-from widgets import RoundRectangle, UpcomingCharge, Page
+from widgets import RoundRectangle, UpcomingCharge
 from dock import bottomDock
 
-class DashboardPage(Page):
+class DashboardPage:
     def __init__(self, master, expenses, yearly_expense, total_spending, upcoming):
         self.master = master
         self.frame = tk.Frame(self.master, width=appwidth, height=appheight, bg=bgcolor)
@@ -75,7 +75,7 @@ class DashboardPage(Page):
 
         #calculate yearly spending
         #yearly_spending = sum(expenses)
-        self.yearlycard.create_text(86.5, 82, text=f"${yearly_expense:,.0f}", font=fonts["h2"], fill=textcolour1, anchor="center")
+        self.yearlycard.create_text(86.5, 82, text=f"${yearly_expense:,.2f}", font=fonts["h2"], fill=textcolour1, anchor="center")
         self.yearlycard.create_text(86.5, 114,text="Per year",font=fonts["smalltext"],fill="#999999")
 
         #total spend window
@@ -85,8 +85,22 @@ class DashboardPage(Page):
         self.totalcard.create_text(86.5, 30, text="Total Spending ($)", font=fonts["text"], anchor="n", fill="#000000")
         
         #calculate total
-        self.totalcard.create_text(86.5, 82,text=f"{total_spending:.1f}",font=fonts["h1"],fill=textcolour1)
+        if total_spending >= 1000000000:
+            total_text = f"{total_spending / 1000000000:.1f}B"
+        elif total_spending >= 1000000:
+            total_text = f"{total_spending / 1000000:.1f}M"
+        elif total_spending >= 1000:
+            total_text = f"{total_spending / 1000:.1f}K"
+        else:
+            total_text = f"{total_spending:.2f}"
+
+        self.totalcard.create_text(86.5, 82, text=total_text, font=fonts["h1"], fill=textcolour1)
         self.totalcard.create_text(86.5, 114,text="All time",font=fonts["smalltext"],fill="#999999")
+
+        # Clickable cards
+        self.monthlychart.bind("<Button-1>", self.handle_monthly)
+        self.yearlycard.bind("<Button-1>", self.handle_yearly)
+        self.totalcard.bind("<Button-1>", self.handle_total)
 
         # Upcoming charges
         self.title = tk.Label(self.frame, text="Upcoming Charges:", font=fonts["h2"], fg=textcolour1, bg=bgcolor)
@@ -130,3 +144,18 @@ class DashboardPage(Page):
         self.scroll_winow.yview_scroll(int(-event.delta / 120), "units")
 
         self.dock = bottomDock(self.frame, active="dashboard")
+
+    def handle_monthly(self, event=None):
+        print("M clicked!!")
+
+    def handle_yearly(self, event=None):
+        print("Y clicked!!")
+
+    def handle_total(self, event=None):
+        print("T clicked!!!")
+
+    def show(self):
+        self.frame.place(x=0, y=0)
+
+    def hide(self):
+        self.frame.place_forget()
