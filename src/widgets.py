@@ -144,7 +144,7 @@ class SubscriptionCard:
 
         self.more = tk.Canvas(self.content, width=26, height=26, highlightthickness=0, bg=cardcolor)
         self.more.create_oval(0, 0, 25, 25, fill=bgcolor, outline="")
-        self.more.create_text(13, 13, text="...", font=fonts["smalltext"], fill="#999999")
+        self.more.create_text(13, 9, text="...", font=fonts["smalltext"], fill="#999999")
         self.more.pack(side="right", padx=(0, 4))
 
         self.pricelabel = tk.Label(self.content, text=price, font=fonts["text"], fg="#000000", bg=cardcolor)
