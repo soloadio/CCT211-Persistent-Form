@@ -15,7 +15,7 @@ sortheight = 38
 listtop = sorttop + sortheight + 30
 listheight = appheight - dockheight - listtop 
 
-class ManagePage:
+class ManagePage(Page):
     def __init__(self, master):
         self.master = master
         self.frame = tk.Frame(self.master, width=appwidth, height=appheight, bg="#000000")
@@ -61,12 +61,6 @@ class ManagePage:
         self.emptylabel = tk.Label(self.cardframe, text="No subscriptions added yet", font=fonts["text"], fg="#999999", bg=bgcolor)
 
         self.dock = bottomDock(self.frame, active="manage")
-
-    def show(self):
-        self.frame.place(x=0, y=0)
-
-    def hide(self):
-        self.frame.place_forget()
 
     def set_edit_command(self, command):
         self.edit_command = command
