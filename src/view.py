@@ -1,5 +1,4 @@
-from login import LoginPage
-from register import RegisterPage
+from login import LoginPage, RegisterPage
 from constants import load_fonts, appwidth, appheight
 from dashboard import DashboardPage
 from manage import ManagePage
