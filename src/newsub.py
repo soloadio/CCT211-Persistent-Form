@@ -46,7 +46,7 @@ class NewSubPage(Page):
 
         self.heading = tk.Label(
             self.frame,
-            text="New subscription",
+            text="New Subscription",
             font=fonts["h1"],
             fg=textcolour1,
             bg=bgcolor,
@@ -67,7 +67,7 @@ class NewSubPage(Page):
 
         tk.Label(
             self.frame,
-            text="Billing cycle",
+            text="Billing Cycle",
             font=fonts["text"],
             fg=textcolour1,
             bg=bgcolor,
@@ -97,9 +97,9 @@ class NewSubPage(Page):
         self.category.set(SELECT_CATEGORY)
         self.category.place(x=24, y=418, width=345, height=48)
 
-        self.start_date_entry = self._entry_field("Start date (YYYY-MM-DD)", 24, 490, 164)
+        self.start_date_entry = self._entry_field("Start Date", 24, 490, 164)
         self.start_date_entry.insert(0, date.today().isoformat())
-        self.end_date_entry = self._entry_field("End date (optional)", 205, 490, 164)
+        self.end_date_entry = self._entry_field("End Date (optional)", 205, 490, 164)
 
         self.date_hint = tk.Label(
             self.frame,
@@ -112,7 +112,7 @@ class NewSubPage(Page):
 
         self.save_button = RoundButton(
             self.frame,
-            "Add subscription",
+            "Add Subscription",
             width=345,
             height=56,
             x=24,
