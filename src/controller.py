@@ -7,45 +7,46 @@ class Controller:
 
 
     def setup_buttons(self):
-        self.view.loginpage.login.set_command(self.handle_login)
-        self.view.loginpage.label1.bind("<Button-1>", self.handle_switch_to_register)
-        self.view.loginpage.registerlabel.bind("<Button-1>", self.handle_switch_to_register)
+        self.view.loginpage.login.set_command(lambda: self.handle_entrypage(self.view.loginpage))
+        self.view.loginpage.label1.bind("<Button-1>", lambda x: self.handle_switch_entrypage(self.view.loginpage, self.view.registerpage))
+        self.view.loginpage.registerlabel.bind("<Button-1>", lambda x: self.handle_switch_entrypage(self.view.loginpage, self.view.registerpage))
 
-        self.view.registerpage.register.set_command(self.handle_register)
-        self.view.registerpage.label1.bind("<Button-1>", self.handle_switch_to_login)
-        self.view.registerpage.loginlabel.bind("<Button-1>", self.handle_switch_to_login)
+        self.view.registerpage.register.set_command(lambda: self.handle_entrypage(self.view.registerpage))
+        self.view.registerpage.label1.bind("<Button-1>", lambda x: self.handle_switch_entrypage(self.view.registerpage, self.view.loginpage))
+        self.view.registerpage.loginlabel.bind("<Button-1>", lambda x: self.handle_switch_entrypage(self.view.registerpage, self.view.loginpage))
 
         self.view.managepage.set_delete_command(self.handle_delete_subscription)
         self.view.managepage.dock.set_dashboard_command(self.handle_switch_to_dashboard)
 
 
-    def handle_switch_to_register(self, event=None):
-        self.view.loginpage.hide()
-        self.view.registerpage.show()
+    def handle_switch_entrypage(self, hidepage, showpage, event=None):
+        hidepage.hide()
+        showpage.show()
 
-    def handle_switch_to_login(self, event=None):
-        self.view.registerpage.hide()
-        self.view.loginpage.show()
+    # def handle_switch_to_login(self, event=None):
+    #     self.view.registerpage.hide()
+    #     self.view.loginpage.show()
 
-    def handle_login(self):
-        username = self.view.loginpage.username.get()
-        password = self.view.loginpage.password.get()
+    def handle_entrypage(self, entrypage):
+        username = entrypage.username.get()
+        password = entrypage.password.get()
         if self.model.db.validate_user(username, password):
-            print("you logged in lol")
             self.username = username
-            self.view.loginpage.hide()
+            entrypage.hide()
             self.show_dashboard()
         else:
-            self.view.loginpage.show_error()
+            entrypage.show_error()
 
-    def handle_register(self):
-        username = self.view.registerpage.username.get()
-        password = self.view.registerpage.password.get()
+    # def handle_register(self):
+    #     username = self.view.registerpage.username.get()
+    #     password = self.view.registerpage.password.get()
 
-        if self.model.add_user(username, password):
-            print("you registered")
-        else:
-            print("invalid password")
+    #     if self.model.add_user(username, password):
+    #         self.username = username
+    #         self.view.registerpage.hide()
+    #         self.show_dashboard()
+    #     else:
+    #         self.view.registerpage.show_error()
 
 
     def handle_input_error(self):
