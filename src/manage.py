@@ -39,7 +39,7 @@ class ManagePage(Page):
         
         # sort button functionality
         self.sortbutton = RoundButton(self.frame, "sort", width=sortwidth, height=sortheight, x=appwidth - margin - sortwidth, y=sorttop, bg=cardcolor, fg="#000000", radius=16)
-        self.sortbutton.set_command(self.show_sort_menu)
+        self.sortbutton.canvas.bind("<Button-1>", self.show_sort_menu)
 
         self.sortmenu = tk.Menu(self.frame, tearoff=0)
         self.sortmenu.add_command(label="Name", command=lambda:self.sort_by("Name"))
@@ -51,8 +51,8 @@ class ManagePage(Page):
         self.moremenu.add_command(label="Edit", command=self.handle_edit)
         self.moremenu.add_command(label="Delete", command=self.handle_delete)
 
-        # scroll area 
-        self.list = tk.Canvas(self.frame, width=appwidth, height=listheight, highlightthickness=0, bg=bgcolor)
+        # scroll area (source: TkDocs, course textbook ch. 9 "scrolling canvases")
+        self.list = tk.Canvas(self.frame, width=appwidth, height=listheight, highlightthickness=0, bg=bgcolor, yscrollincrement=10) #increment for slowing down scroll speed
         self.list.place(x=0, y=listtop)
         self.cardframe = tk.Frame(self.list, bg=bgcolor)
         self.list.create_window(0, 0, window=self.cardframe, anchor="nw", width=appwidth)
@@ -123,10 +123,8 @@ class ManagePage(Page):
         else:
             self.list.yview_scroll(1, "units")
 
-    def show_sort_menu(self):
-        x = self.sortbutton.canvas.winfo_rootx()
-        y = self.sortbutton.canvas.winfo_rooty() + sortheight
-        self.sortmenu.tk_popup(x, y)
+    def show_sort_menu(self, event):
+        self.sortmenu.tk_popup(event.x_root, event.y_root)
 
     def show_more_menu(self, name, event):
         self.selected = name
