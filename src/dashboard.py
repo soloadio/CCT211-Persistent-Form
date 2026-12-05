@@ -1,6 +1,7 @@
 import tkinter as tk
-from constants import fonts, textcolour1, appwidth, appheight, load_fonts
+from constants import fonts, textcolour1, appwidth, appheight, load_fonts, bgcolor
 from widgets import RoundRectangle, UpcomingCharge
+from dock import bottomDock
 
 class DashboardPage:
     def __init__(self, master, expenses, yearly_expense, total_spending, upcoming):
@@ -17,7 +18,7 @@ class DashboardPage:
         # Monthly Expense Chart
         self.monthlychart = tk.Canvas(self.frame,width=361,height=164,bg=self.frame["bg"],highlightthickness=0)
         self.monthlychart.place(x=16, y=154)
-        self.monthlyrectangle = RoundRectangle(self.monthlychart,0, 0, 361, 164,radius=24,fill="#FFFFFF",outline="")
+        RoundRectangle(self.monthlychart, 0, 0, 361, 164, radius=24, fill="#FFFFFF", outline="")
 
         # chart labels
         self.monthlychart.create_text(16, 8,text="Monthly Expense ($)",font=fonts["text"],anchor="nw")
@@ -86,6 +87,22 @@ class DashboardPage:
         # Upcoming charges
         self.title = tk.Label(self.frame, text="Upcoming Charges:", font=fonts["h2"], fg=textcolour1)
         self.title.place(x=26, y=516)
+
+        # Scrollable window
+        self.scroll_winow = tk.Canvas(self.frame, width=362, height=212, bg=bgcolor, highlightthickness=0)
+        self.scroll_winow.bind("<MouseWheel>", self.scroll_upcoming)
+        self.scroll_winow.place(x=16, y=560)
+
+        # Scrollbar methods from:https://www.geeksforgeeks.org/python/python-tkinter-scrollbar/
+        self.scrollbar = tk.Scrollbar(self.frame, orient="vertical", command=self.scroll_winow.yview)
+        self.scrollbar.place(x=379, y=560, width=14, height=212)
+        self.scroll_winow.config(yscrollcommand=self.scrollbar.set)
+
+        card_height = max(212, len(upcoming) * 85)
+        self.charge_frame = tk.Frame(self.scroll_winow, width=362, height=card_height, bg=bgcolor)
+        self.charge_frame.bind("<MouseWheel>", self.scroll_upcoming)
+        self.scroll_winow.create_window(0, 0, window=self.charge_frame, anchor="nw")
+
         for i in range(len(upcoming)):
             subscription = upcoming[i]
 
@@ -96,23 +113,20 @@ class DashboardPage:
             subtitle = f"{category} - {renewal}"
             price = f"${cost:.2f}"
 
-            upcoming_charge = UpcomingCharge(self.frame, x=16, y=560 + i * 85, name=name, subtitle=subtitle, price=price)
+            upcoming_charge = UpcomingCharge(self.charge_frame, x=0, y=i * 85, name=name, subtitle=subtitle, price=price)
+            upcoming_charge.canvas.bind("<MouseWheel>", self.scroll_upcoming)
+
+        self.scroll_winow.config(scrollregion=(0, 0, 362, card_height))
+
+
+        # Bottom navigation dock
+        self.dock = bottomDock(self.frame, active="dashboard")
+
+    def scroll_upcoming(self, event):
+        self.scroll_winow.yview_scroll(int(-event.delta / 120), "units")
 
     def show(self):
         self.frame.place(x=0, y=0)
 
     def hide(self):
         self.frame.place_forget()
-
-# test run
-if __name__ == "__main__":
-    root = tk.Tk()
-    root.title("Subscription Tracker")
-    root.geometry(f"{appwidth}x{appheight}")
-
-    load_fonts()
-
-    dashboard = DashboardPage(root)
-    dashboard.show()
-
-    root.mainloop()
