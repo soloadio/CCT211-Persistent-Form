@@ -23,9 +23,6 @@ class Controller:
         hidepage.hide()
         showpage.show()
 
-    # def handle_switch_to_login(self, event=None):
-    #     self.view.registerpage.hide()
-    #     self.view.loginpage.show()
 
     def handle_entrypage(self, entrypage):
         username = entrypage.username.get()
@@ -36,17 +33,6 @@ class Controller:
             self.show_dashboard()
         else:
             entrypage.show_error()
-
-    # def handle_register(self):
-    #     username = self.view.registerpage.username.get()
-    #     password = self.view.registerpage.password.get()
-
-    #     if self.model.add_user(username, password):
-    #         self.username = username
-    #         self.view.registerpage.hide()
-    #         self.show_dashboard()
-    #     else:
-    #         self.view.registerpage.show_error()
 
 
     def handle_input_error(self):
