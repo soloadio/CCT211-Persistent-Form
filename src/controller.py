@@ -1,3 +1,5 @@
+from login import LoginPage, RegisterPage
+
 class Controller:
     def __init__(self, model, view):
         self.model = model
@@ -7,13 +9,13 @@ class Controller:
 
 
     def setup_buttons(self):
-        self.view.loginpage.login.set_command(lambda: self.handle_entrypage(self.view.loginpage))
+        self.view.loginpage.entry.set_command(lambda: self.handle_entrypage(self.view.loginpage))
         self.view.loginpage.label1.bind("<Button-1>", lambda x: self.handle_switch_entrypage(self.view.loginpage, self.view.registerpage))
-        self.view.loginpage.registerlabel.bind("<Button-1>", lambda x: self.handle_switch_entrypage(self.view.loginpage, self.view.registerpage))
+        self.view.loginpage.entrylabel.bind("<Button-1>", lambda x: self.handle_switch_entrypage(self.view.loginpage, self.view.registerpage))
 
-        self.view.registerpage.register.set_command(lambda: self.handle_entrypage(self.view.registerpage))
+        self.view.registerpage.entry.set_command(lambda: self.handle_entrypage(self.view.registerpage))
         self.view.registerpage.label1.bind("<Button-1>", lambda x: self.handle_switch_entrypage(self.view.registerpage, self.view.loginpage))
-        self.view.registerpage.loginlabel.bind("<Button-1>", lambda x: self.handle_switch_entrypage(self.view.registerpage, self.view.loginpage))
+        self.view.registerpage.entrylabel.bind("<Button-1>", lambda x: self.handle_switch_entrypage(self.view.registerpage, self.view.loginpage))
 
         self.view.managepage.set_delete_command(self.handle_delete_subscription)
         self.view.managepage.dock.set_dashboard_command(self.handle_switch_to_dashboard)
@@ -27,7 +29,11 @@ class Controller:
     def handle_entrypage(self, entrypage):
         username = entrypage.username.get()
         password = entrypage.password.get()
-        if self.model.db.validate_user(username, password):
+        if isinstance(entrypage, LoginPage) and self.model.validate_user(username, password):
+            self.username = username
+            entrypage.hide()
+            self.show_dashboard()
+        elif isinstance(entrypage, RegisterPage) and self.model.add_user(username, password):
             self.username = username
             entrypage.hide()
             self.show_dashboard()

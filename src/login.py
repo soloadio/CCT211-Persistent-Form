@@ -45,24 +45,24 @@ class EntryPage:
         self.password = SimpleForm(self.frame, "Password", x=24, y=448, icon="assets/icons/showeye.png", password=True)
 
 
-        self.login = RoundButton(self.frame, "Login", x=24, y=726)
+        self.entry = RoundButton(self.frame, "Login", x=24, y=726)
 
         textlabel1 = ""
-        textregisterlabel = ""
+        textentrylabel = ""
         if type == "login":
             textlabel1 = "Don’t have an account?"
-            textregisterlabel = "Register"
+            textentrylabel = "Register"
         else:
             textlabel1 = "Already have an account?"
-            textregisterlabel = "Login"
+            textentrylabel = "Login"
 
         self.label1 = tk.Label(self.frame, text=textlabel1, font=fonts["smalltext"], fg="#D5D5D5", bg=bgcolor)
         self.label1.place(x=102, y=704)
-        self.registerlabel = tk.Label(self.frame, text=textregisterlabel, font=fonts["smalltext"], fg="#000000", bg=bgcolor)
-        self.registerlabel.place(x=237, y=704)
+        self.entrylabel = tk.Label(self.frame, text=textentrylabel, font=fonts["smalltext"], fg="#000000", bg=bgcolor)
+        self.entrylabel.place(x=237, y=704)
 
     def show_error(self):
-        messagebox.showerror(f"{self.type.capatalize()} Failed", "Invalid username or password.")
+        messagebox.showerror(f"{self.type.capitalize()} Failed", "Invalid username or password.")
 
     def show(self):
         self.frame.place(x=0, y=0)
