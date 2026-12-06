@@ -36,7 +36,7 @@ class View:
         self.dashboardpage = None
 
         self.piechartpage = PieChartPage(master)
-        self.piechartpage.hide()
+        self.editpage.hide()
 
     def setup_dashboard(self, expenses, yearly_expense, total_spending, upcoming):
         self.dashboardpage = DashboardPage(self.master,expenses,yearly_expense,total_spending,upcoming)
