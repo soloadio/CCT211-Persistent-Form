@@ -31,6 +31,9 @@ class Controller:
         self.view.editpage.set_back_command(self.handle_edit_back)
         self.view.editpage.set_save_command(self.handle_save_edit)
 
+        self.view.piechartpage.dock.set_dashboard_command(self.handle_switch_to_dashboard_from_piechartpage)
+        self.view.piechartpage.dock.set_manage_command(self.handle_switch_to_manage_from_piechartpage)
+
 
         # #clickable cards
         self.view.dashboardpage.monthlychart.bind("<Button-1>", self.handle_monthly)
@@ -103,6 +106,17 @@ class Controller:
 
     def handle_switch_to_manage_from_newsub(self):
         self.view.newsubpage.hide()
+        self.view.managepage.load(self.model.get_subscriptions(self.username))
+        self.view.managepage.show()
+
+
+    def handle_switch_to_dashboard_from_piechartpage(self):
+        self.view.piechartpage.hide()
+        self.view.dashboardpage.show()
+
+
+    def handle_switch_to_manage_from_piechartpage(self):
+        self.view.piechartpage.hide()
         self.view.managepage.load(self.model.get_subscriptions(self.username))
         self.view.managepage.show()
 
