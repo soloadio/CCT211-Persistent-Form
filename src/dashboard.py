@@ -1,7 +1,8 @@
 import tkinter as tk
-from constants import fonts, textcolour1, appwidth, appheight, load_fonts, bgcolor, cardcolor
+from constants import fonts, textcolour1, appwidth, appheight, load_fonts, bgcolor, cardcolor, iconcategories
 from widgets import RoundRectangle, UpcomingCharge, Page
 from dock import bottomDock
+import math
 
 class DashboardPage(Page):
     def __init__(self, master, expenses, yearly_expense, total_spending, upcoming):
@@ -30,42 +31,49 @@ class DashboardPage(Page):
         #test expense data
         #expenses = [58, 36, 52, 66, 24, 31,39, 40, 32, 59, 51, 21]
 
-        # Dynamic chart
-        max_value = max(expenses)
-        if max_value == 0:
-            max_value = 1
+        # Dynamic chart, method from: https://w3resource.com/python-exercises/tkinter/python-tkinter-canvas-and-graphics-exercise-12.php
+        max_value = max(expenses, default=0)
 
+        # Calculate an integer scale
+        raw_number = max(1, max_value / 3)
+        roundup = 10 ** math.floor(math.log10(raw_number))
+        
+        for multiplier in [1, 2, 5, 10]:
+            step = multiplier * roundup
+            if step >= raw_number:
+                break
+
+        max_scale = step * 3
+        
         graph_top = 50
         graph_bottom = 139
         graph_height = graph_bottom - graph_top
-        scale = graph_height / max_value
+        graph_left = 48
+        graph_right = 349
 
-        #bars
+        scale = graph_height / max_scale
+        bar_spacing = (graph_right - graph_left) / 12
+        bar_width = 15
+
+        for i in range(4):
+            value = i * step
+            y = graph_bottom - value * scale
+
+            self.monthlychart.create_text(graph_left - 8, y, text=str(int(value)), font=fonts["smalltext"], anchor="e", fill="#999999")
+            self.monthlychart.create_line(graph_left, y, graph_right, y, fill="#E5E5E5")
+
         for i in range(len(expenses)):
-            x1 = 18.5 + i * 28
-            x2 = x1 + 15
+            center = graph_left + (i + 0.5) * bar_spacing
+
+            x1 = center - bar_width / 2
+            x2 = center + bar_width / 2
 
             y1 = graph_bottom - expenses[i] * scale
             y2 = graph_bottom
+
             if expenses[i] > 0:
-                RoundRectangle(self.monthlychart,x1, y1, x2, y2,radius=min(7.5, (y2 - y1) / 2),fill="#333333",outline="")
-
-            # larger expense label
-            amount = expenses[i]
-            if amount >= 1000000000:
-                amount_text = f"{amount / 1000000000:.1f}B"
-            elif amount >= 1000000:
-                amount_text = f"{amount / 1000000:.1f}M"
-            elif amount >= 1000:
-                amount_text = f"{amount / 1000:.1f}K"
-            else:
-                amount_text = f"{amount:g}"
-
-            # Expense value above each bar
-            self.monthlychart.create_text(x1 + 7.5, y1 - 4, text=amount_text, font=fonts["smalltext"], anchor="s", fill="#000000")
-
-            # Month label
-            self.monthlychart.create_text(x1 + 7.5, 150, text=months[i], font=fonts["smalltext"], fill="#999999")
+                RoundRectangle(self.monthlychart, x1, y1, x2, y2, radius=min(7.5, (y2 - y1) / 2), fill="#333333", outline="")
+            self.monthlychart.create_text(center, 150, text=months[i], font=fonts["smalltext"], fill="#999999")
 
         #yearly expense window
         self.yearlycard = tk.Canvas(self.frame,width=173,height=164,bg=self.frame["bg"],highlightthickness=0)
@@ -121,6 +129,8 @@ class DashboardPage(Page):
         self.charge_frame.bind("<MouseWheel>", self.scroll_upcoming)
         self.scroll_winow.create_window(0, 0, window=self.charge_frame, anchor="nw")
 
+        self.upcoming_cards = []
+
         for i in range(len(upcoming)):
             subscription = upcoming[i]
 
@@ -131,8 +141,10 @@ class DashboardPage(Page):
             subtitle = f"{category} - {renewal}"
             price = f"${cost:.2f}"
 
-            upcoming_charge = UpcomingCharge(self.charge_frame, x=0, y=i * 85, name=name, subtitle=subtitle, price=price)
+            icon = iconcategories.get(category, iconcategories["Others"])
+            upcoming_charge = UpcomingCharge(self.charge_frame, x=0, y=i * 85, name=name, subtitle=subtitle, price=price, icon=icon)
             upcoming_charge.canvas.bind("<MouseWheel>", self.scroll_upcoming)
+            self.upcoming_cards.append(upcoming_charge)
 
         self.scroll_winow.config(scrollregion=(0, 0, 362, card_height))
         

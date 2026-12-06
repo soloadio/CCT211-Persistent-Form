@@ -123,16 +123,23 @@ class RoundButton:
         self.canvas.bind("<Button-1>", lambda x: command())
 
 class UpcomingCharge:
-    def __init__(self, master, x, y, name, subtitle, price):
-        self.canvas = tk.Canvas(master, width=362, height=69,bg=master["bg"], highlightthickness=0)
+    def __init__(self, master, x, y, name, subtitle, price, icon=None):
+        self.canvas = tk.Canvas(master, width=362, height=69, bg=master["bg"], highlightthickness=0)
         self.canvas.place(x=x, y=y)
 
-        RoundRectangle(self.canvas, 0, 0, 362, 69,radius=18, fill="#C0C0C0", outline="")
-        RoundRectangle(self.canvas, 10, 9, 61, 60,radius=12, fill="#DDDDDD", outline="")
-        
-        self.canvas.create_text(66, 18, text=name,font=fonts["smalltext"],fill=textcolour1, anchor="nw")
-        self.canvas.create_text(66, 36, text=subtitle,font=("Arial", 9),fill="#666666", anchor="nw")
-        self.canvas.create_text(345, 29, text=price,font=fonts["smalltext"],fill=textcolour1, anchor="e")
+        RoundRectangle(self.canvas, 0, 0, 362, 69, radius=18, fill="#C0C0C0", outline="")
+        RoundRectangle(self.canvas, 10, 9, 61, 60, radius=12, fill="#FFFFFF", outline="")
+
+        # Category icon
+        if icon:
+            icon_img = Image.open(icon)
+            icon_img = icon_img.resize((28, 28), Image.LANCZOS)
+            self.icon_img = ImageTk.PhotoImage(icon_img)
+            self.canvas.create_image(35.5, 34.5, image=self.icon_img)
+
+        self.canvas.create_text(66, 18, text=name, font=fonts["smalltext"], fill=textcolour1, anchor="nw")
+        self.canvas.create_text(66, 36, text=subtitle, font=("Arial", 9), fill="#666666", anchor="nw")
+        self.canvas.create_text(345, 29, text=price, font=fonts["smalltext"], fill=textcolour1, anchor="e")
 
 class SubscriptionCard:
     def __init__(self, master, name, category, price, icon, width=345, height=83, radius=16):
