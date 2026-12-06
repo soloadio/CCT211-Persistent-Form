@@ -3,6 +3,7 @@ from constants import load_fonts, appwidth, appheight
 from dashboard import DashboardPage
 from manage import ManagePage
 from newsub import NewSubPage
+from editsub import EditSubPage
 
 class View:
     def __init__(self, master):
@@ -26,6 +27,10 @@ class View:
         self.newsubpage = NewSubPage(master)
         self.newsubpage.show()
         self.newsubpage.hide()
+
+        self.editpage = EditSubPage(master)
+        self.editpage.show()
+        self.editpage.hide()
 
     def show_dashboard(self, expenses, yearly_expense, total_spending, upcoming):
         self.dashboardpage = DashboardPage(self.master,expenses,yearly_expense,total_spending,upcoming)

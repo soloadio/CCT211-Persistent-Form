@@ -35,3 +35,7 @@ class Model:
             end_date,
         )
         return self.db.add_subscription(username, name, subscription_data)
+
+    def edit_subscription(self, username, name, cost, category, repetition, start_date, end_date):
+        data = self.db.format_subscription_data(cost, category, repetition, start_date, end_date)
+        return self.db.update_subscription(username, name, data)
