@@ -5,6 +5,7 @@ from newsub import NewSubPage
 from widgets import RoundButton
 
 class EditSubPage(NewSubPage):
+    # inherits NewSubPage class
     # would allow the user to edit their subscription. The name is locked (user has to make a new one to change name)
     def __init__(self, master):
         super().__init__(master)
@@ -37,7 +38,7 @@ class EditSubPage(NewSubPage):
             self.back_command()
 
     def load(self, name, data):
-        self.description.config(text=f"Change the detail of the {name} subscription")
+        self.description.config(text=f"Change the details of the {name} subscription")
 
         self.name_entry.config(state="normal")
         self.reset_fields()
