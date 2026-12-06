@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter.messagebox import askyesno
-from constants import fonts, appwidth, appheight, bgcolor, cardcolor
+from constants import fonts, appwidth, appheight, bgcolor, cardcolor, iconcategories
 from widgets import *
 from dock import bottomDock, dockheight
 
@@ -109,7 +109,11 @@ class ManagePage(Page):
         for duo in duos:
             name = duo[1]
             data = self.subscriptions[name]
-            card = SubscriptionCard(self.cardframe, name, data["category"], self.price_text(data["cost"], data["repetition"]))
+            icon = iconcategories["Others"]
+            if data["category"] in iconcategories:
+                icon = iconcategories[data["category"]]
+
+            card = SubscriptionCard(self.cardframe, name, data["category"], self.price_text(data["cost"], data["repetition"]), icon)
             card.set_more_command(self.show_more_menu)
             card.frame.pack(pady=(0, cardgap))
             self.cards.append(card)

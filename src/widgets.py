@@ -135,7 +135,7 @@ class UpcomingCharge:
         self.canvas.create_text(345, 29, text=price,font=fonts["smalltext"],fill=textcolour1, anchor="e")
 
 class SubscriptionCard:
-    def __init__(self, master, name, category, price, width=345, height=83, radius=16):
+    def __init__(self, master, name, category, price, icon, width=345, height=83, radius=16):
         self.name = name
         self.frame = tk.Frame(master, bg=bgcolor)
 
@@ -146,15 +146,24 @@ class SubscriptionCard:
         self.content = tk.Frame(self.canvas, bg=cardcolor)
         self.canvas.create_window(radius, 0, window=self.content, anchor="nw", width=width - 2 * radius, height=height)
 
+        # category icon
+        self.iconbox = tk.Canvas(self.content, width=50, height=50, highlightthickness=0, bg=cardcolor)
+        self.iconrect = RoundRectangle(self.iconbox, 0, 0, 50, 50, radius=16, fill=bgcolor, outline="")
+        icon_img = Image.open(icon)
+        icon_img = icon_img.resize((28, 28), Image.LANCZOS)
+        self.icon_img = ImageTk.PhotoImage(icon_img)
+        self.iconbox.create_image(25, 25, image=self.icon_img)
+        self.iconbox.pack(side="left", padx=(2, 10))
+
         # for longer names
         shown = name
-        if len(name) > 14:
-            shown = name[:13] + "..."
+        if len(name) > 16:
+            shown = name[:15] + "..."
 
         self.textframe = tk.Frame(self.content, bg=cardcolor)
-        self.textframe.pack(side="left", padx=(8, 0))
+        self.textframe.pack(side="left")
 
-        self.namelabel = tk.Label(self.textframe, text=shown, font=fonts["h2"], fg="#000000", bg=cardcolor)
+        self.namelabel = tk.Label(self.textframe, text=shown, font=fonts["text"], fg="#000000", bg=cardcolor)
         self.namelabel.pack(anchor="w")
 
         self.categorylabel = tk.Label(self.textframe, text=category, font=fonts["smalltext"], fg="#777777", bg=cardcolor)
@@ -163,10 +172,10 @@ class SubscriptionCard:
         self.more = tk.Canvas(self.content, width=26, height=26, highlightthickness=0, bg=cardcolor)
         self.more.create_oval(0, 0, 25, 25, fill=bgcolor, outline="")
         self.more.create_text(13, 9, text="...", font=fonts["smalltext"], fill="#999999")
-        self.more.pack(side="right", padx=(0, 4))
+        self.more.pack(side="right", padx=(0, 2))
 
-        self.pricelabel = tk.Label(self.content, text=price, font=fonts["text"], fg="#000000", bg=cardcolor)
-        self.pricelabel.pack(side="right", padx=12)
+        self.pricelabel = tk.Label(self.content, text=price, font=fonts["smalltext"], fg="#000000", bg=cardcolor)
+        self.pricelabel.pack(side="right", padx=(0, 8))
 
     def set_more_command(self, command):
         # this gets the subscription name and also the click event

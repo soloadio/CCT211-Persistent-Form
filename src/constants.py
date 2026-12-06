@@ -17,3 +17,20 @@ def load_fonts():
     fonts["text"] = font.Font(family="Segoe UI", size=-16, weight="normal")
     fonts["smalltext"] = font.Font(family="Segoe UI", size=-12, weight="normal")
 
+# icons provided by Google Fonts
+iconcategories = {
+    "Cloud & Security": "assets/icons/cloud.png",
+    "Education": "assets/icons/education.png",
+    "Finance": "assets/icons/finance.png",
+    "Food": "assets/icons/food.png",
+    "Gaming": "assets/icons/gaming.png",
+    "Health": "assets/icons/health.png",
+    "News & Reading": "assets/icons/news.png",
+    "Shopping": "assets/icons/shopping.png",
+    "Software & Productivity": "assets/icons/software.png",
+    "Streaming & Entertainment": "assets/icons/streaming.png",
+    "Telecom": "assets/icons/telecom.png",
+    "Transportation": "assets/icons/transport.png",
+    "Utilities": "assets/icons/utilities.png",
+    "Others": "assets/icons/others.png",
+}
