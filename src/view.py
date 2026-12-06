@@ -4,6 +4,7 @@ from dashboard import DashboardPage
 from manage import ManagePage
 from newsub import NewSubPage
 from editsub import EditSubPage
+from graphs import PieChartPage
 
 class View:
     def __init__(self, master):
@@ -32,6 +33,14 @@ class View:
         self.editpage.show()
         self.editpage.hide()
 
-    def show_dashboard(self, expenses, yearly_expense, total_spending, upcoming):
+        self.dashboardpage = None
+
+        self.piechartpage = PieChartPage(master)
+        self.editpage.hide()
+
+    def setup_dashboard(self, expenses, yearly_expense, total_spending, upcoming):
         self.dashboardpage = DashboardPage(self.master,expenses,yearly_expense,total_spending,upcoming)
         self.dashboardpage.show()
+        self.dashboardpage.hide()
+
+    

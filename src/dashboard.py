@@ -5,6 +5,7 @@ from dock import bottomDock
 
 class DashboardPage(Page):
     def __init__(self, master, expenses, yearly_expense, total_spending, upcoming):
+        self.upcoming = upcoming
         self.master = master
         self.frame = tk.Frame(self.master, width=appwidth, height=appheight, bg=bgcolor)
 
@@ -97,10 +98,10 @@ class DashboardPage(Page):
         self.totalcard.create_text(86.5, 82, text=total_text, font=fonts["h1"], fill=textcolour1)
         self.totalcard.create_text(86.5, 114,text="All time",font=fonts["smalltext"],fill="#999999")
 
-        #clickable cards
-        self.monthlychart.bind("<Button-1>", self.handle_monthly)
-        self.yearlycard.bind("<Button-1>", self.handle_yearly)
-        self.totalcard.bind("<Button-1>", self.handle_total)
+        # #clickable cards
+        # self.monthlychart.bind("<Button-1>", self.handle_monthly)
+        # self.yearlycard.bind("<Button-1>", self.handle_yearly)
+        # self.totalcard.bind("<Button-1>", self.handle_total)
 
         # Upcoming charges
         self.title = tk.Label(self.frame, text="Upcoming Charges:", font=fonts["h2"], fg=textcolour1, bg=bgcolor)
@@ -108,7 +109,7 @@ class DashboardPage(Page):
 
         # Scrollable window
         self.scroll_winow = tk.Canvas(self.frame, width=362, height=212, bg=bgcolor, highlightthickness=0)
-        self.scroll_winow.bind("<MouseWheel>", self.scroll_upcoming)
+        # self.scroll_winow.bind("<MouseWheel>", self.scroll_upcoming)
         self.scroll_winow.place(x=16, y=560)
 
         # Scrollbar methods from:https://www.geeksforgeeks.org/python/python-tkinter-scrollbar/
@@ -118,7 +119,7 @@ class DashboardPage(Page):
 
         card_height = max(212, len(upcoming) * 85)
         self.charge_frame = tk.Frame(self.scroll_winow, width=362, height=card_height, bg=bgcolor)
-        self.charge_frame.bind("<MouseWheel>", self.scroll_upcoming)
+        # self.charge_frame.bind("<MouseWheel>", self.scroll_upcoming)
         self.scroll_winow.create_window(0, 0, window=self.charge_frame, anchor="nw")
 
         for i in range(len(upcoming)):
@@ -144,12 +145,3 @@ class DashboardPage(Page):
         self.scroll_winow.yview_scroll(int(-event.delta / 120), "units")
 
         self.dock = bottomDock(self.frame, active="dashboard")
-
-    def handle_monthly(self, event=None):
-        print("M clicked!!")
-
-    def handle_yearly(self, event=None):
-        print("Y clicked!!")
-
-    def handle_total(self, event=None):
-        print("T clicked!!!")

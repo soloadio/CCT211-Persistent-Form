@@ -1,10 +1,12 @@
 from login import LoginPage, RegisterPage
+import random
 
 class Controller:
     def __init__(self, model, view):
         self.model = model
         self.view = view
         self.username = None
+        self.setup_dashboard()
         self.setup_buttons()
 
 
@@ -29,6 +31,21 @@ class Controller:
         self.view.editpage.set_back_command(self.handle_edit_back)
         self.view.editpage.set_save_command(self.handle_save_edit)
 
+
+        # #clickable cards
+        self.view.dashboardpage.monthlychart.bind("<Button-1>", self.handle_monthly)
+        self.view.dashboardpage.yearlycard.bind("<Button-1>", self.handle_yearly)
+        self.view.dashboardpage.totalcard.bind("<Button-1>", self.handle_total)
+
+        self.view.dashboardpage.scroll_winow.bind("<MouseWheel>", self.handle_scrollupcoming)
+
+        self.view.dashboardpage.charge_frame.bind("<MouseWheel>", self.handle_scrollupcoming)
+
+        self.view.dashboardpage.dock.set_manage_command(self.handle_switch_to_manage)
+        self.view.dashboardpage.dock.set_add_command(self.handle_switch_to_newsub_from_dashboard)
+
+
+
     def handle_switch_entrypage(self, hidepage, showpage, event=None):
         hidepage.hide()
         showpage.show()
@@ -40,11 +57,11 @@ class Controller:
         if isinstance(entrypage, LoginPage) and self.model.validate_user(username, password):
             self.username = username
             entrypage.hide()
-            self.show_dashboard()
+            self.view.dashboardpage.show()
         elif isinstance(entrypage, RegisterPage) and self.model.add_user(username, password):
             self.username = username
             entrypage.hide()
-            self.show_dashboard()
+            self.view.dashboardpage.show()
         else:
             entrypage.show_error()
 
@@ -52,11 +69,16 @@ class Controller:
     def handle_input_error(self):
         pass
 
-    def show_dashboard(self):
+
+    def setup_dashboard(self):
         expenses, yearly_expense, total_spending, upcoming = self.model.get_dashboard_data(self.username)
-        self.view.show_dashboard(expenses, yearly_expense, total_spending, upcoming)
-        self.view.dashboardpage.dock.set_manage_command(self.handle_switch_to_manage)
-        self.view.dashboardpage.dock.set_add_command(self.handle_switch_to_newsub_from_dashboard)
+        self.view.setup_dashboard(expenses, yearly_expense, total_spending, upcoming)
+
+    # def show_dashboard(self):
+    #     expenses, yearly_expense, total_spending, upcoming = self.model.get_dashboard_data(self.username)
+    #     self.view.show_dashboard(expenses, yearly_expense, total_spending, upcoming)
+    #     self.view.dashboardpage.dock.set_manage_command(self.handle_switch_to_manage)
+    #     self.view.dashboardpage.dock.set_add_command(self.handle_switch_to_newsub_from_dashboard)
 
     def handle_switch_to_manage(self):
         self.view.dashboardpage.hide()
@@ -65,7 +87,7 @@ class Controller:
 
     def handle_switch_to_dashboard(self):
         self.view.managepage.hide()
-        self.show_dashboard()
+        self.view.dashboardpage.show()
 
     def handle_switch_to_newsub_from_dashboard(self):
         self.view.dashboardpage.hide()
@@ -77,7 +99,7 @@ class Controller:
 
     def handle_switch_to_dashboard_from_newsub(self):
         self.view.newsubpage.hide()
-        self.show_dashboard()
+        self.view.dashboardpage.show()
 
     def handle_switch_to_manage_from_newsub(self):
         self.view.newsubpage.hide()
@@ -121,3 +143,28 @@ class Controller:
             self.view.managepage.show()
         return saved
 
+    def handle_scrollupcoming(self, event):
+        self.view.dashboardpage.scroll_upcoming(event)
+
+    def handle_monthly(self, event=None):
+        print("M clicked!!")
+        self.view.dashboardpage.hide()
+
+        expenses, yearly_expense, total_spending, upcoming = self.model.get_dashboard_data(self.username)
+        subscriptions = self.model.get_subscriptions(self.username)
+        print(subscriptions)
+        print(type(subscriptions))
+
+
+        labels = [x for x in subscriptions]
+        sizes = [subscriptions[x]['cost']/total_spending for x in subscriptions]
+        # generates a random hexcolor for each label, should be the colour of the category group.
+        colors = [f"#{random.randint(0, 0xFFFFFF):06x}" for x in range(len(sizes))]
+
+        self.view.piechartpage.show(labels, sizes, colors)
+
+    def handle_yearly(self, event=None):
+        print("Y clicked!!")
+
+    def handle_total(self, event=None):
+        print("T clicked!!!")

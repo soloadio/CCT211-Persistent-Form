@@ -231,3 +231,4 @@ if __name__ == "__main__":  # For testing purposes only
     db.update_subscription("user2", "Hulu", db.format_subscription_data(999999999.00, "Streaming & Entertainment", 30, "2023-01-01"))
     print(db.check_memory_with_database())
     print(db)
+    print("-----------------------------------------------------------------")
