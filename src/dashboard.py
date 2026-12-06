@@ -13,9 +13,9 @@ class DashboardPage(Page):
         self.background.place(x=0, y=0)
         self.panel = RoundRectangle(self.background, 0, 78, appwidth, appheight + 60, radius=40, fill=bgcolor, outline="")
 
-        # Application header (black area with white text on top like the wireframes)
-        self.header = tk.Label(self.frame, text="Subscription Tracker",font=fonts["text"], fg="#FFFFFF", bg="#000000")
-        self.header.place(x=100, y=22, width=193, height=36)
+        # Application header
+        self.header = tk.Label(self.frame, text="Subscription Tracker", font=fonts["h2"], fg="#FFFFFF", bg="#000000")
+        self.header.place(x=appwidth // 2, y=39, anchor="center")
 
         self.title = tk.Label(self.frame, text="Dashboard", font=fonts["h1"], fg=textcolour1, bg=bgcolor)
         self.title.place(x=26, y=86)
@@ -136,9 +136,8 @@ class DashboardPage(Page):
             upcoming_charge.canvas.bind("<MouseWheel>", self.scroll_upcoming)
 
         self.scroll_winow.config(scrollregion=(0, 0, 362, card_height))
-
-
-        # Bottom navigation dock
+        
+        #dock
         self.dock = bottomDock(self.frame, active="dashboard")
 
     def scroll_upcoming(self, event):

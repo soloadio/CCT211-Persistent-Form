@@ -45,6 +45,17 @@ class SimpleForm:
             self.icon_img = ImageTk.PhotoImage(icon_img)
 
             self.icon = self.box.create_image(width - 16, height // 2, image=self.icon_img, anchor="e")
+            if self.password:
+                # Canvas item binding reference: https://stackoverflow.com/questions/49699802/understanding-tkinter-tag-bind
+                self.box.tag_bind(self.icon, "<Button-1>", self.toggle_password)
+    
+    def toggle_password(self, event=None):
+        if self.placeholdercheck:
+            return
+        if self.entry["show"] == "":
+            self.entry.config(show="•")
+        else:
+            self.entry.config(show="")
 
     def show_placeholder(self, event=None):
         if self.entry.get() == "":
