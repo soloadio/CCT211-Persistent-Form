@@ -1,11 +1,11 @@
 import tkinter as tk
 from constants import fonts, textcolour1, appwidth, appheight, bgcolor
 from widgets import *
-from dock import bottomDock
+from PIL import Image, ImageTk
 
-from tkinter import * 
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+import random
 
 
 class SimpleGraphPage(Page):
@@ -18,20 +18,21 @@ class SimpleGraphPage(Page):
         self.panel = RoundRectangle(self.background, 0, 78, appwidth, appheight + 60, radius=40, fill=bgcolor, outline="")
 
         # Application header (black area with white text on top like the wireframes)
-        self.header = tk.Label(self.frame, text="Subscription Tracker",font=fonts["text"], fg="#FFFFFF", bg="#000000")
-        self.header.place(x=100, y=22, width=193, height=36)
+        self.header = tk.Label(self.frame, text="Subscription Tracker", font=fonts["h2"], fg="#FFFFFF", bg="#000000")
+        self.header.place(x=appwidth // 2, y=39, anchor="center")
 
         self.title = tk.Label(self.frame, text="Expense Chart", font=fonts["h1"], fg=textcolour1, bg=bgcolor)
         self.title.place(x=26, y=86)
 
+        backarrow_img = Image.open("assets/icons/backarrow.png")
+        backarrow_img = backarrow_img.resize((24, 24), Image.LANCZOS)
+        backarrow_img = backarrow_img.transpose(Image.FLIP_LEFT_RIGHT)
+        self.backarrow_img = ImageTk.PhotoImage(backarrow_img)
 
-        # Bottom navigation dock
-        self.dock = bottomDock(self.frame, active=None)
+        self.backarrow = tk.Label(self.frame, image=self.backarrow_img, bg=bgcolor)
+        self.backarrow.place(x=26, y=150)
 
-    def scroll_upcoming(self, event):
-        self.scroll_winow.yview_scroll(int(-event.delta / 120), "units")
-
-        self.dock = bottomDock(self.frame, active="dashboard")
+        self.backarrow.bind("<Button-1>", lambda e: self.frame.destroy())
 
 
 
@@ -40,15 +41,20 @@ class PieChartPage(SimpleGraphPage):
         super().__init__(master)
 
 
-    def plot(self, labels, sizes, colors):
+
+    def plot(self, labels, sizes):
         """
         Inspiration taken by https://www.geeksforgeeks.org/python/how-to-embed-matplotlib-charts-in-tkinter-gui/
         """
 
         self.chart_frame = tk.Frame(self.frame, bg=bgcolor)
 
-        self.chart_frame.place(x=20, y=140, width=appwidth - 40, height=400)
+        self.chart_frame.place(relx=0.5, rely=0.5, anchor="center", width=appwidth - 40, height=400)
 
+        if not sizes or sum(sizes) == 0:
+            tk.Label(self.chart_frame, text="No subscriptions to chart yet", font=fonts["text"], fg="#999999", bg=bgcolor).pack(expand=True)
+            return
+        
         # the figure that will contain the plot
         fig = Figure(figsize = (5, 5),
                     dpi = 100, facecolor=bgcolor)
@@ -61,8 +67,7 @@ class PieChartPage(SimpleGraphPage):
 
         wedges, _, _ = plot1.pie(
             sizes,
-            labels=labels,
-            colors=colors,
+            colors=[f"#{random.randint(0, 0xFFFFFF):06x}" for _ in labels],
             autopct="%1.1f%%",  # Display percentages
             startangle=140,
         )
@@ -84,8 +89,8 @@ class PieChartPage(SimpleGraphPage):
         widget.config(bg=bgcolor, highlightthickness=0)
         widget.pack(fill=tk.BOTH, expand=True)
 
-    def show(self, labels, sizes, colors):
-        self.plot(labels, sizes, colors)
+    def show(self, labels, sizes):
+        self.plot(labels, sizes)
         super().show()
 
 if __name__ == "__main__":

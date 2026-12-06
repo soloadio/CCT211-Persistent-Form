@@ -69,7 +69,7 @@ class SimpleForm:
             if self.password:
                 self.entry.config(fg="#000000", show="•")
             else:
-                self.entry.config(show="")
+                self.entry.config(fg="#000000", show="")
             self.placeholdercheck = False
 
     def get(self):

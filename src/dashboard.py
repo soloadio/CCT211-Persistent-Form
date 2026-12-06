@@ -3,10 +3,13 @@ from constants import fonts, textcolour1, appwidth, appheight, load_fonts, bgcol
 from widgets import RoundRectangle, UpcomingCharge, Page
 from dock import bottomDock
 import math
+from graphs import PieChartPage
 
 class DashboardPage(Page):
     def __init__(self, master, expenses, yearly_expense, total_spending, upcoming):
         self.master = master
+        self.expenses = expenses
+        self.upcoming = upcoming
         self.frame = tk.Frame(self.master, width=appwidth, height=appheight, bg=bgcolor)
 
         self.background = tk.Canvas(self.frame, width=appwidth, height=appheight, highlightthickness=0, bg="#000000")
@@ -155,7 +158,14 @@ class DashboardPage(Page):
         self.scroll_winow.yview_scroll(int(-event.delta / 120), "units")
 
     def handle_monthly(self, event=None):
-        print("M clicked!!")
+        pie_chart_page = PieChartPage(self.master)
+
+
+        labels = [sub["name"] for sub in self.upcoming]
+        sizes = [sub["cost"] for sub in self.upcoming]
+        pie_chart_page.show(labels, sizes)
+
+
 
     def handle_yearly(self, event=None):
         print("Y clicked!!")

@@ -23,13 +23,13 @@ class EntryPage(Page):
         self.title = tk.Label(self.frame, text=texth1, font=fonts["h1"], fg="#000000", bg=bgcolor)
         self.title.place(x=24, y=94)
 
-        backarrow_img = Image.open("assets/icons/backarrow.png")
-        backarrow_img = backarrow_img.resize((24, 24), Image.LANCZOS)
-        backarrow_img = backarrow_img.transpose(Image.FLIP_LEFT_RIGHT)
-        self.backarrow_img = ImageTk.PhotoImage(backarrow_img)
+        # backarrow_img = Image.open("assets/icons/backarrow.png")
+        # backarrow_img = backarrow_img.resize((24, 24), Image.LANCZOS)
+        # backarrow_img = backarrow_img.transpose(Image.FLIP_LEFT_RIGHT)
+        # self.backarrow_img = ImageTk.PhotoImage(backarrow_img)
 
-        self.backarrow = tk.Label(self.frame, image=self.backarrow_img, bg=bgcolor)
-        self.backarrow.place(x=24, y=48)
+        # self.backarrow = tk.Label(self.frame, image=self.backarrow_img, bg=bgcolor)
+        # self.backarrow.place(x=24, y=48)
 
         
         texth2 = ""
